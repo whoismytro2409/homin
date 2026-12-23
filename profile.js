@@ -95,7 +95,7 @@
     camera:['Камера','Camera','Kamera','Kamera','Caméra','Cámara'],
     keypad:['Клавіатура','Keypad','Klawiatura','Tastatur','Clavier','Teclado'],
     end:['Завершити','End','Zakończ','Beenden','Terminer','Finalizar'],
-    callDemo:['Симуляція дзвінка · без камери й мікрофона','Call simulation · no camera or microphone','Symulacja połączenia · bez kamery i mikrofonu','Anrufsimulation · ohne Kamera und Mikrofon','Simulation d’appel · sans caméra ni micro','Simulación de llamada · sin cámara ni micrófono'],
+    callDemo:['Симуляція дзвінка · камера лише для вас','Call simulation · camera local only','Symulacja połączenia · kamera tylko lokalnie','Anrufsimulation · Kamera nur lokal','Simulation d’appel · caméra locale','Simulación de llamada · cámara solo local'],
     noCalls:['Дзвінків ще немає','No calls yet','Brak połączeń','Noch keine Anrufe','Aucun appel','Sin llamadas'],
     clearLog:['Очистити історію','Clear history','Wyczyść historię','Verlauf löschen','Effacer l’historique','Borrar historial'],
     callBack:['Передзвонити','Call back','Oddzwoń','Zurückrufen','Rappeler','Devolver llamada'],
@@ -119,7 +119,21 @@
     twoPeople:['Оберіть щонайменше двох учасників','Choose at least two participants','Wybierz co najmniej dwóch uczestników','Mindestens zwei Teilnehmer auswählen','Choisissez au moins deux participants','Elige al menos dos participantes'],
     participants:['Учасники','Participants','Uczestnicy','Teilnehmende','Participants','Participantes'],
     reactions:['Реакції','Reactions','Reakcje','Reaktionen','Réactions','Reacciones'],
-    cameraView:['Симуляція камери','Simulated camera','Symulacja kamery','Simulierte Kamera','Caméra simulée','Cámara simulada'],
+    cameraView:['Локальна камера','Local camera','Kamera lokalna','Lokale Kamera','Caméra locale','Cámara local'],
+    cameraPending:['Очікування дозволу…','Waiting for camera permission…','Oczekiwanie na zezwolenie…','Warten auf Kamerafreigabe…','En attente de l’autorisation…','Esperando permiso de cámara…'],
+    cameraDenied:['Доступ до камери не дозволено. Дозвольте камеру в налаштуваннях браузера або продовжіть без неї.','Camera permission was denied. Allow the camera in browser settings or continue without it.','Nie udzielono dostępu do kamery. Zezwól na kamerę w ustawieniach przeglądarki lub kontynuuj bez niej.','Kamerazugriff verweigert. Erlaube die Kamera im Browser oder fahre ohne sie fort.','Accès caméra refusé. Autorisez la caméra dans le navigateur ou continuez sans elle.','Permiso de cámara denegado. Permite la cámara en el navegador o continúa sin ella.'],
+    cameraUnsupported:['Цей браузер не підтримує доступ до камери. На iPhone відкрийте Homin у Safari та спробуйте ще раз.','This browser does not support camera access. On iPhone, open Homin in Safari and try again.','Ta przeglądarka nie obsługuje dostępu do kamery. Na iPhonie otwórz Homin w Safari i spróbuj ponownie.','Dieser Browser unterstützt keinen Kamerazugriff. Öffne Homin auf dem iPhone in Safari und versuche es erneut.','Ce navigateur ne prend pas en charge la caméra. Sur iPhone, ouvrez Homin dans Safari et réessayez.','Este navegador no admite acceso a la cámara. En iPhone, abre Homin en Safari e inténtalo de nuevo.'],
+    cameraPaused:['Камеру тимчасово призупинив пристрій.','The device temporarily paused the camera.','Urządzenie tymczasowo wstrzymało kamerę.','Das Gerät hat die Kamera vorübergehend angehalten.','L’appareil a mis temporairement la caméra en pause.','El dispositivo pausó temporalmente la cámara.'],
+    cameraMissing:['Камера недоступна на цьому пристрої або зайнята. Дзвінок можна продовжити.','The camera is unavailable or busy on this device. You can continue the call.','Kamera jest niedostępna lub zajęta. Możesz kontynuować połączenie.','Die Kamera ist nicht verfügbar oder belegt. Du kannst den Anruf fortsetzen.','La caméra est indisponible ou occupée. L’appel peut continuer.','La cámara no está disponible o está ocupada. Puedes continuar la llamada.'],
+    cameraSecure:['Для камери потрібен захищений HTTPS-зв’язок. Симуляція працює без камери.','Camera access requires a secure HTTPS connection. The simulation works without it.','Kamera wymaga bezpiecznego połączenia HTTPS. Symulacja działa bez kamery.','Die Kamera benötigt eine sichere HTTPS-Verbindung. Die Simulation funktioniert ohne sie.','La caméra nécessite une connexion HTTPS sécurisée. La simulation fonctionne sans elle.','La cámara requiere una conexión HTTPS segura. La simulación funciona sin ella.'],
+    cameraStopped:['Камера вимкнена через переривання доступу.','Camera stopped because access was interrupted.','Kamera wyłączona z powodu przerwania dostępu.','Die Kamera wurde wegen unterbrochenem Zugriff ausgeschaltet.','Caméra arrêtée après interruption de l’accès.','Cámara apagada por interrupción del acceso.'],
+    cameraLocal:['Камера показує справжнє локальне відео лише вам. Нічого не записується чи передається; співрозмовники та мікрофон — симуляція.','Your camera shows real local video only to you. Nothing is recorded or transmitted; other participants and microphone are simulated.','Kamera pokazuje prawdziwy lokalny obraz tylko Tobie. Nic nie jest nagrywane ani przesyłane; rozmówcy i mikrofon są symulowani.','Die Kamera zeigt echtes lokales Video nur dir. Nichts wird aufgezeichnet oder übertragen; Teilnehmende und Mikrofon sind simuliert.','La caméra montre une vidéo locale réelle uniquement à vous. Rien n’est enregistré ni transmis; participants et micro sont simulés.','La cámara muestra vídeo local real solo para ti. No se graba ni transmite nada; participantes y micrófono son simulados.'],
+    cameraFlip:['Змінити камеру','Switch camera','Zmień kamerę','Kamera wechseln','Changer de caméra','Cambiar cámara'],
+    cameraReady:['Камеру увімкнено · локально','Camera on · local only','Kamera włączona · lokalnie','Kamera an · nur lokal','Caméra active · locale','Cámara activa · local'],
+    cameraOn:['Увімкнути камеру','Enable camera','Włącz kamerę','Kamera einschalten','Activer la caméra','Activar cámara'],
+    cameraTurnOff:['Вимкнути камеру','Turn off camera','Wyłącz kamerę','Kamera ausschalten','Désactiver la caméra','Desactivar cámara'],
+    cameraCancel:['Скасувати запит камери','Cancel camera request','Anuluj żądanie kamery','Kameraanfrage abbrechen','Annuler la demande caméra','Cancelar solicitud de cámara'],
+    cameraRemote:['Демо-співрозмовник','Simulated participant','Symulowany rozmówca','Simulierter Teilnehmer','Participant simulé','Participante simulado'],
     cameraOff:['Камера вимкнена','Camera off','Kamera wyłączona','Kamera aus','Caméra désactivée','Cámara desactivada'],
     self:['Ви','You','Ty','Du','Vous','Tú'],
     cover:['Обкладинка профілю','Profile cover','Okładka profilu','Profilbild-Hintergrund','Couverture du profil','Portada del perfil'],
@@ -202,7 +216,7 @@
     let hero=`<div class="hp-profile-hero"><div class="hp-profile-cover" style="background:${coverCss(p)}"></div><span class="hp-profile-avatar">${profileAvatar(p)}</span><div class="hp-profile-name">${esc(p.name)}</div><div class="hp-profile-handle">@${esc(p.handle)}</div>${p.bio?`<div class="hp-profile-bio">${esc(p.bio)}</div>`:''}<div class="hp-status-pill"><i></i>${esc(A(p.status))}</div>${act('page','edit','secondary-btn','editProfile')}</div>`;
     const sub={status:A(p.status),quiet:A(quiet?'active':'off'),language:lang?.name||H.state.lang,appearance:A(H.state.theme||'auto'),vault:A('vaultDesc'),plus:A('plusDesc'),media:A('mediaDesc'),intel:A('intelDesc')};
     const entries=range=>range.map(([key,sym,dest])=>row(key,'page',dest,sym,sub[key]||'')).join('');
-    H.setList(heading('me','settings')+`<div class="hp-scroll">${hero}${section('account',entries(listPages.slice(0,3)))}${section('general',entries(listPages.slice(3,6)))}${section('privacy',entries(listPages.slice(6,10)))} ${section('media',entries(listPages.slice(10,12)))}${section('help',entries(listPages.slice(12)))}<div class="hp-foot">HOMIN · 2.0 · ${esc(A('demo'))}</div></div>`);
+    H.setList(heading('me','settings')+`<div class="hp-scroll">${hero}${section('account',entries(listPages.slice(0,3)))}${section('general',entries(listPages.slice(3,6)))}${section('privacy',entries(listPages.slice(6,10)))} ${section('media',entries(listPages.slice(10,12)))}${section('help',entries(listPages.slice(12)))}<div class="hp-foot">HOMIN · 3.0 · ${esc(A('demo'))}</div></div>`);
     const body=renderPage(H.detail||'editProfile');
     H.setDetail(body);
   }
@@ -242,7 +256,7 @@
       case 'plus':
         body=`<div class="hp-feature-hero hp-plus">${icon('star')}<h2>Homin Plus</h2><p>${esc(A('plusDesc'))}</p></div>${note('plusNote')}`+section('plus',[['🌈',t('Більше тем','More themes','Więcej motywów','Mehr Designs','Plus de thèmes','Más temas')],['⚡',t('Розширений асистент','Extended assistant','Rozszerzony asystent','Erweiterter Assistent','Assistant étendu','Asistente ampliado')],['📁',t('Великі файли','Large files','Duże pliki','Große Dateien','Fichiers volumineux','Archivos grandes')]].map(([em,txt])=>`<div class="list-row hp-row"><span>${em}</span><span class="row-title">${esc(txt)}</span></div>`).join(''));break;
       case 'help':
-        body=`<div class="hp-feature-hero"><h2>Homin 2.0</h2><p>${esc(t('Говори по-людськи.','Stay close. Stay clear.','Bądź blisko. Mów jasno.','Bleib nah. Bleib klar.','Reste proche. Reste clair.','Mantente cerca. Habla claro.'))}</p></div>`+note('localNote');break;
+        body=`<div class="hp-feature-hero"><h2>Homin 3.0</h2><p>${esc(t('Говори по-людськи.','Stay close. Stay clear.','Bądź blisko. Mów jasno.','Bleib nah. Bleib klar.','Reste proche. Reste clair.','Mantente cerca. Habla claro.'))}</p></div>`+note('localNote');break;
       default: return renderPage('editProfile');
     }
     return page(id,body);
@@ -268,6 +282,71 @@
     H.setDetail(x?page('calls',`<div class="hp-feature-hero hp-call-detail">${callAvatar(x)}<h2>${esc(callName(x))}</h2><p>${esc(A(x.mode))} · ${esc(A(x.type==='missed'?'missedCall':x.type))}<br>${esc(dateFmt(x.date))}</p><strong>${esc(A('duration'))}: ${formatTime(x.duration)}</strong></div>${x.participants?.length?section('participants',x.participants.map(m=>`<div class="list-row hp-row">${callAvatar(m)}<span class="row-title">${esc(callName(m))}</span></div>`).join('')):''}${x.reactions?.length?section('reactions',`<div class="hp-log-reactions">${x.reactions.map(esc).join(' ')}</div>`):''}<div class="hp-vault-actions">${act('callBack','callBack','primary-btn',x.id)}${act('callRemove','delete','secondary-btn',x.id)}</div>`):`<div class="empty hp-call-placeholder">${icon('phone')}<h2>${esc(A('calls'))}</h2><p>${esc(A('callSub'))}</p>${act('newCall','callNew','primary-btn')}</div>`);
   }
   let call=null, ringTimer, callTimer, ringAudio, reactionTimer;
+  // Local camera only. The stream is never added to state or sent anywhere.
+  let cameraStream=null, cameraGeneration=0;
+  function stopTracks(stream){
+    try { stream?.getTracks().forEach(track=>{try{track.stop()}catch{}}); } catch{}
+  }
+  function stopCamera(redraw=true,reason=''){
+    cameraGeneration++;
+    const old=cameraStream;cameraStream=null;
+    const video=document.getElementById('hp-local-camera');if(video){try{video.pause();video.srcObject=null}catch{}}
+    if(call){call.camera=false;call.cameraPending=false;call.cameraMuted=false;call.cameraError=reason}
+    stopTracks(old);
+    if(redraw&&call)renderCallOverlay();
+  }
+  async function requestCamera(facing='user'){
+    if(!call||call.phase!=='active')return;
+    const current=call;
+    stopCamera(false);
+    const generation=++cameraGeneration;
+    if(window.isSecureContext===false){current.cameraError='cameraSecure';renderCallOverlay();return;}
+    if(!navigator.mediaDevices||typeof navigator.mediaDevices.getUserMedia!=='function'){current.cameraError='cameraUnsupported';renderCallOverlay();return;}
+    current.cameraPending=true; current.cameraFacing=facing; current.cameraError='';
+    // getUserMedia is invoked synchronously from the explicit click handler before any await.
+    let pending;
+    try{pending=navigator.mediaDevices.getUserMedia({video:{facingMode:facing},audio:false});}
+    catch(err){current.cameraPending=false;current.cameraError=err?.name==='NotAllowedError'?'cameraDenied':'cameraMissing';renderCallOverlay();return;}
+    renderCallOverlay();
+    let stream;
+    try{
+      stream=await pending;
+      if(call!==current||generation!==cameraGeneration||document.hidden||!document.querySelector('.h-call-overlay')){
+        stopTracks(stream);if(call===current&&generation===cameraGeneration){current.cameraPending=false;current.cameraError='cameraStopped';if(document.querySelector('.h-call-overlay'))renderCallOverlay();}return;
+      }
+      const tracks=stream.getVideoTracks();
+      if(!tracks.some(t=>t.readyState==='live')){
+        stopTracks(stream);current.cameraPending=false;current.cameraError='cameraMissing';renderCallOverlay();return;
+      }
+      cameraStream=stream;current.camera=true;current.cameraPending=false;current.cameraError='';
+      tracks.forEach(track=>{
+        track.addEventListener('ended',()=>{if(cameraStream===stream&&call===current)stopCamera(true,'cameraStopped');},{once:true});
+        track.addEventListener('mute',()=>{if(cameraStream===stream&&call===current){current.cameraMuted=true;renderCallOverlay();}});
+        track.addEventListener('unmute',()=>{if(cameraStream===stream&&call===current){current.cameraMuted=false;renderCallOverlay();}});
+      });
+      renderCallOverlay();
+    }catch(err){
+      if(stream)stopTracks(stream);
+      if(cameraStream===stream)cameraStream=null;
+      if(call!==current||generation!==cameraGeneration)return;
+      current.cameraPending=false;current.camera=false;
+      current.cameraError=['NotAllowedError','PermissionDeniedError','SecurityError'].includes(err?.name)?'cameraDenied':'cameraMissing';
+      renderCallOverlay();
+    }
+  }
+  function toggleCamera(){
+    if(!call||call.phase!=='active')return;
+    if(call.camera||call.cameraPending){stopCamera(true);return;}
+    // Always request the front camera for the initial enable.
+    requestCamera('user');
+  }
+  function attachCameraPreview(){
+    const video=document.getElementById('hp-local-camera');
+    if(!video||!cameraStream)return;
+    video.muted=true;video.playsInline=true;video.autoplay=true;
+    if(video.srcObject!==cameraStream)video.srcObject=cameraStream;
+    try{const playing=video.play();playing?.catch(()=>{});}catch{}
+  }
   function tone(){
     if(!S().sounds||!call||call.phase==='active'||call.phase==='connecting')return;
     try{
@@ -302,7 +381,7 @@
     mode=mode==='video'?'video':'audio';
     if(name?.participants?.length && !participants.length)participants=name.participants;
     const identity=normalizeName(name,color), members=participants.slice(0,8).map(x=>normalizeName(x));
-    call={...identity,mode,direction,participants:members,phase:direction==='incoming'?'incoming':'ringing',mic:true,speaker:false,camera:mode==='video',keypad:false,digits:'',started:Date.now(),activeAt:0,reaction:'',reactions:[]};
+    call={...identity,mode,direction,participants:members,phase:direction==='incoming'?'incoming':'ringing',mic:true,speaker:false,camera:false,cameraPending:false,cameraMuted:false,cameraFacing:'user',cameraError:'',keypad:false,digits:'',started:Date.now(),activeAt:0,reaction:'',reactions:[]};
     renderCallOverlay();tone();ringTimer=setInterval(tone,1400);
     if(direction!=='incoming')callTimer=setTimeout(beginCall,2600);
     else callTimer=setTimeout(()=>{if(call?.phase==='incoming')endCall('missed');},25000);
@@ -317,8 +396,8 @@
   function conference(c){
     const members=c.participants.length?c.participants:[c];
     const isVideo=c.mode==='video';
-    const people=members.map((m,i)=>`<div class="hp-video-tile hp-video-tile-${i%4}"><div class="hp-video-avatar">${callAvatar(m)}</div><div class="hp-video-badge"><i></i>${esc(callName(m))}</div><div class="hp-tile-wave" style="--wave-delay:${i*.23}s"><i></i><i></i><i></i></div></div>`);
-    if(isVideo||members.length>1)people.push(`<div class="hp-video-tile hp-video-self ${c.camera?'':'cam-off'}"><div class="hp-video-avatar">${profileAvatar(S().profile)}</div><div class="hp-video-badge">${esc(A('self'))} · ${esc(A(c.camera?'cameraView':'cameraOff'))}</div></div>`);
+    const people=members.map((m,i)=>`<div class="hp-video-tile hp-video-tile-${i%4}"><div class="hp-video-avatar">${callAvatar(m)}</div><div class="hp-video-badge"><i></i>${esc(callName(m))}<small>${esc(A('cameraRemote'))}</small></div><div class="hp-tile-wave" style="--wave-delay:${i*.23}s"><i></i><i></i><i></i></div></div>`);
+    if(isVideo||members.length>1||c.camera||c.cameraPending)people.push(`<div class="hp-video-tile hp-video-self ${c.camera?'cam-live':'cam-off'}">${c.camera?`<video id="hp-local-camera" class="${c.cameraFacing==='user'?'mirrored':''}" muted autoplay playsinline webkit-playsinline aria-label="${esc(A('cameraView'))}"></video>`:`<div class="hp-video-avatar">${profileAvatar(S().profile)}</div>${c.cameraPending?'<span class="hp-camera-loader"></span>':''}`}<div class="hp-video-badge">${esc(A('self'))} · ${esc(A(c.camera?'cameraReady':c.cameraPending?'cameraPending':'cameraOff'))}</div>${c.camera?`<button class="hp-camera-flip" ${data('cameraFlip')} type="button" aria-label="${esc(A('cameraFlip'))}"><span aria-hidden="true">↻</span></button>`:''}</div>`);
     return `<div class="hp-conference ${members.length===1?'single':''}">${people.join('')}</div>`;
   }
   function renderCallOverlay(){
@@ -328,9 +407,9 @@
     const c=call, isIncoming=c.phase==='incoming', isActive=c.phase==='active';
     const control=(key,symbol,isOn)=>`<button class="hp-call-control" ${data('callToggle',key)} aria-pressed="${isOn}"><span class="${isOn?'lit':''}">${icon(symbol)}</span><small>${esc(A(key))}</small></button>`;
     const reactions=isActive?`<div class="hp-call-reactions" role="group" aria-label="${esc(A('reactions'))}">${['👍','❤️','👏','😂','🎉'].map(k=>`<button type="button" ${data('callReact',k)} aria-label="${esc(k)}">${k}</button>`).join('')}</div>`:'';
-    const groupOrVideo=isActive&&(c.mode==='video'||c.participants.length>0);
+    const groupOrVideo=isActive&&(c.mode==='video'||c.participants.length>0||c.camera||c.cameraPending);
     const incomingActions=`<div class="hp-incoming-actions"><button class="hp-call-end" ${data('rejectCall')}>${icon('phone-off')}<span>${esc(A('decline'))}</span></button><button class="hp-call-accept" ${data('acceptCall')}>${icon('phone')}<span>${esc(A('accept'))}</span></button></div>`;
-    const activeActions=`<div class="hp-call-controls">${control('mic',c.mic?'mic':'mic-off',!c.mic)}${control('speaker','volume',c.speaker)}${control('camera',c.camera?'video':'video-off',c.camera)}${control('keypad','grid',c.keypad)}</div><button class="hp-call-end" ${data('endCall')}>${icon('phone-off')}<span>${esc(A('end'))}</span></button>`;
+    const activeActions=`<div class="hp-call-controls">${control('mic',c.mic?'mic':'mic-off',!c.mic)}${control('speaker','volume',c.speaker)}<button class="hp-call-control hp-camera-button ${c.cameraPending?'pending':''}" ${data('callToggle','camera')} type="button" aria-disabled="${!isActive}" aria-pressed="${c.camera}" aria-label="${esc(A(c.camera?'cameraTurnOff':c.cameraPending?'cameraCancel':'cameraOn'))}" ${!isActive?'disabled':''}><span class="${c.camera?'lit':''}">${icon(c.camera?'video':'video-off')}</span><small>${esc(A('camera'))}</small></button>${control('keypad','grid',c.keypad)}</div><button class="hp-call-end" ${data('endCall')}>${icon('phone-off')}<span>${esc(A('end'))}</span></button>`;
     el.innerHTML=`<div class="hp-call-card ${c.phase!=='active'?'hp-ringing':''} ${c.mode==='video'?'hp-video':''} ${groupOrVideo?'hp-conference-call':''}">
       <div class="hp-call-top"><span class="hp-call-demo-label"><i></i>${esc(A('callDemo'))}</span><span>HOMIN</span></div>
       <div class="hp-call-person">
@@ -341,7 +420,10 @@
       </div>
       ${c.reaction?`<div class="hp-floating-reaction" aria-live="polite">${esc(c.reaction)}</div>`:''}
       ${c.keypad?`<div class="hp-keypad"><div class="hp-key-digits">${esc(c.digits||'—')}</div><div class="hp-key-grid">${'123456789*0#'.split('').map(k=>`<button type="button" ${data('callDigit',k)}>${k}</button>`).join('')}</div></div>`:''}
+      ${c.cameraError||c.cameraPending||c.cameraMuted?`<div class="hp-camera-note ${c.cameraError?'hp-camera-warning':''}" aria-live="polite">${esc(A(c.cameraError||(c.cameraMuted?'cameraPaused':'cameraPending')))}</div>`:''}
+      ${isActive?`<div class="hp-camera-explainer">${esc(A('cameraLocal'))}</div>`:''}
       ${reactions}${isIncoming?incomingActions:activeActions}</div>`;
+    attachCameraPreview();
   }
   function reactCall(emoji){
     if(!call||call.phase!=='active'||!['👍','❤️','👏','😂','🎉'].includes(emoji))return;
@@ -351,7 +433,7 @@
   function endCall(type){
     if(!call)return;
     clearInterval(ringTimer);clearInterval(callTimer);clearTimeout(callTimer);clearTimeout(reactionTimer);
-    const c=call;call=null;
+    stopCamera(false);const c=call;call=null;
     document.querySelector('.h-call-overlay')?.remove();
     S().calls.unshift({id:makeId(),name:c.name,...(c.nameLocale?{nameLocale:c.nameLocale}:{}),...(c.nameUk?{nameUk:c.nameUk,nameInt:c.nameInt}:{}),group:!!c.group,participants:c.participants,reactions:c.reactions,color:c.color,mode:c.mode,type:type||(c.direction==='incoming'?(c.activeAt?'incoming':'missed'):'outgoing'),date:c.started,duration:c.activeAt?Math.max(1,Math.floor((Date.now()-c.activeAt)/1000)):0});refresh();
   }
@@ -416,7 +498,8 @@
       case 'rejectCall':endCall('missed');return;
       case 'callReact':reactCall(v);return;
       case 'newCall':modalForm('hp-call-form','callNew',`<label>${esc(A('nameContact'))}<input class="input" name="name" required maxlength="48" placeholder="${esc(A('typing'))}" list="hp-call-contacts"><datalist id="hp-call-contacts">${callContacts().map(c=>`<option value="${esc(callName(c))}"></option>`).join('')}</datalist></label><label>${esc(A('calls'))}<select class="input" name="mode"><option value="audio">${esc(A('audio'))}</option><option value="video">${esc(A('video'))}</option></select></label>`,'start');return;
-      case 'callToggle':if(call){call[v]=!call[v];renderCallOverlay()}return;
+      case 'cameraFlip':if(e.isTrusted!==false&&call?.phase==='active'&&call.camera)requestCamera(call.cameraFacing==='user'?'environment':'user');return;
+      case 'callToggle':if(call){if(v==='camera'){if(e.isTrusted!==false)toggleCamera();return;}if(['mic','speaker','keypad'].includes(v)){call[v]=!call[v];renderCallOverlay()}}return;
       case 'callDigit':if(call){call.digits=(call.digits+v).slice(-18);renderCallOverlay()}return;
       case 'endCall':endCall();return;
       case 'closeModal':H.closeModal();return;
@@ -455,6 +538,14 @@
     const r=new FileReader();r.onload=()=>{S().vault.unshift({id:makeId(),title:file.name.slice(0,100),type:'file',size:file.size,url:r.result});refresh();H.toast(A('saved'));};r.readAsDataURL(file);
   });
   document.addEventListener('keydown',e=>{if(call&&e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();endCall();}},true);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&(cameraStream||call?.cameraPending))stopCamera(true,'cameraStopped');});
+  if(window.addEventListener){
+    window.addEventListener('pagehide',()=>stopCamera(false));
+    window.addEventListener('pageshow',()=>{if(call)renderCallOverlay();});
+  }
+  // Leaving the call screen by any internal navigation cannot keep the camera active.
+  ['go','back','openChat'].forEach(key=>{const fn=H[key];if(typeof fn==='function')H[key]=function(...args){if(call&&(cameraStream||call.cameraPending))stopCamera(true,'cameraStopped');return fn.apply(this,args);};});
+  if(typeof MutationObserver!=='undefined'&&document.body)new MutationObserver(()=>{if((cameraStream||call?.cameraPending)&&!document.querySelector('.h-call-overlay'))stopCamera(false);}).observe(document.body,{childList:true});
   H.calls={render:renderCalls,start:startCall,stop:endCall,incoming:incomingCall,group:groupCall};
   H.me={render:renderMe};
 })();

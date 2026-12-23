@@ -1,4 +1,4 @@
-# Homin 2.0 · Гомін
+# Homin 3.0 · Гомін
 
 **Stay close. Stay clear. / Говори по-людськи.**
 
@@ -13,6 +13,14 @@ Interactive, mobile-first browser concept for a calm Ukrainian messenger with a 
 
 The first visit requires Internet access. On supported browsers, the service worker caches the static app shell for subsequent offline use.
 
+## What's new in 3.0
+
+- Completely refreshed app design, refined mobile and desktop messaging interfaces.
+- Context-aware simulated replies that use local conversation content instead of repeating one generic response; the contact is fictional and the reply engine is not a live AI service.
+- Actual **local camera self-preview** in the simulated video call. Tap the camera control to explicitly request permission; a secure context (HTTPS or localhost), a supported browser, and device camera permission are required. On iPhone, use Safari and allow camera access if you choose. Turning the preview off, ending the call, or hiding the app stops the local camera. Other participants and the call itself remain entirely simulated.
+
+No camera video is transmitted to other people, recorded, or stored by Homin. Microphone controls remain visual simulation. This feature is optional and can be used without enabling the camera.
+
 ## What's new in 2.0
 
 - Redesigned visual identity and a more expressive interface, including eight colour themes, individual accent colours, compact and comfortable density, and reduced-motion controls.
@@ -22,14 +30,14 @@ The first visit requires Internet access. On supported browsers, the service wor
 - Profile photo and cover customisation, plus a shared media gallery.
 - Scheduled local messages with cancellation and delivery while the app is open or the next time it opens; advanced message search by conversation, sender, type and date; stickers and animated stickers; one-to-one/shared media views; swipe-to-reply and long-press message actions.
 
-Existing 1.0 local browser state is retained on update. The local data format is extended without requiring an account or server.
+Existing 1.0 and 2.0 local browser state is retained on update. The local data format is extended without requiring an account or server.
 
 ## Explore the prototype
 
-- **Chats:** editable messages, replies, reactions, pinned/muted conversations, unread filters, custom spaces, polls, context threads, reply-later flags, file attachments and simulated replies. Voice messages can be demonstrated using example audio or local device recording when available.
+- **Chats:** editable messages, replies, reactions, pinned/muted conversations, unread filters, custom spaces, polls, context threads, reply-later flags, file attachments and simulated replies. Voice messages can be demonstrated using example audio or local device recording when explicitly requested and available.
 - **Circles:** private community mockups with discussion, local files, shared events, attendance, tasks, polls and photo albums.
 - **Updates:** channel discovery, stories, feed reactions, saved posts, comments, fictional places and local creator drafts.
-- **Calls:** simulated audio and video call screens, ringtone, keypad, in-call controls and call history.
+- **Calls:** simulated audio and video call screens with optional real local camera preview, ringtone, keypad, in-call controls and call history.
 - **Me:** profile, soft status, Quiet Mode, notification/privacy controls, light/dark/system theme, a local note/file Vault preview and export/reset controls.
 - **Language:** Українська / English / Polski / Deutsch / Français / Español. The interface and demo content change language; user-authored content remains as entered.
 
@@ -49,7 +57,7 @@ The current GitHub Pages release is deliberately browser-local. A production mes
 4. Encrypted local storage, independent review of an established end-to-end encryption protocol, proper key distribution and verification, device revocation, secure backups, and security audits.
 5. Accessibility, load and penetration testing, retention/privacy controls, moderation, deployment monitoring and operational incident response.
 
-Those services are **not implemented** in this demo. Do not use Homin 2.0 for confidential communication or send sensitive documents to its local Vault preview.
+Those services are **not implemented** in this demo. Do not use Homin 3.0 for confidential communication or send sensitive documents to its local Vault preview.
 
 ## Deploy
 
