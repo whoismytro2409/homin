@@ -1,10 +1,10 @@
 /* Homin browser demo: offline app shell only. User content stays in local storage. */
 'use strict';
 const CACHE_PREFIX = 'homin-demo-' + new URL(self.registration.scope).pathname.replace(/[^a-zA-Z0-9]/g, '_') + '-';
-const CACHE_NAME = CACHE_PREFIX + '1.0.0';
+const CACHE_NAME = CACHE_PREFIX + '2.0.0';
 const SHELL = [
   './index.html', './style.css', './core.js', './chats.js', './spaces.js',
-  './profile.js', './icon.svg', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png',
+  './profile.js', './intel.js', './intel.css', './icon.svg', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png',
   './chats.css', './spaces.css', './profile.css', './portraits.webp', './scene-cafe.webp',
   './scene-lviv.webp', './scene-mountains.webp', './scene-tram.webp'
 ];

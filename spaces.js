@@ -60,6 +60,19 @@ const txt={
  people:['Люди','People','Osoby','Menschen','Personnes','Personas'],
  demo:['Демонстрація · тільки на цьому пристрої','Demo · on this device only','Demo · tylko na tym urządzeniu','Demo · nur auf diesem Gerät','Démo · sur cet appareil uniquement','Demo · solo en este dispositivo']
 };
+Object.assign(txt,{
+ rooms:['Голосові кімнати','Voice rooms','Pokoje głosowe','Sprachräume','Salons vocaux','Salas de voz'],
+ story:['Історія','Story','Relacja','Story','Story','Historia'],
+ myStory:['Моя історія','My story','Moja relacja','Meine Story','Ma story','Mi historia'],
+ newStory:['Створити історію','Create story','Dodaj relację','Story erstellen','Créer une story','Crear historia'],
+ caption:['Підпис','Caption','Podpis','Bildtext','Légende','Texto'],
+ join:['Приєднатися','Join','Dołącz','Teilnehmen','Rejoindre','Unirse'],
+ leave:['Вийти','Leave','Opuść','Verlassen','Quitter','Salir'],
+ listener:['Слухач','Listener','Słuchacz','Zuhörer','Auditeur','Oyente'],
+ speaker:['Спікер','Speaker','Mówca','Sprecher','Intervenant','Ponente'],
+ simulated:['Симуляція · без живого зв’язку','Simulated · no live connection','Symulacja · brak połączenia','Simulation · keine Live-Verbindung','Simulation · pas de connexion','Simulación · sin conexión real'],
+ history:['Історія сеансів','Session history','Historia sesji','Sitzungsverlauf','Historique des sessions','Historial de sesiones']
+});
 const T=k=>t(...(txt[k]||[k,k,k,k,k,k]));
 const btn=(label,on,icon='',cls='secondary-btn')=>`<button type="button" class="${cls}" onclick="${on}">${icon?ico(icon):''}<span>${e(label)}</span></button>`;
 const iconbtn=(label,on,icon)=>`<button type="button" aria-label="${e(label)}" title="${e(label)}" class="icon-btn" onclick="${on}">${ico(icon)}</button>`;
@@ -112,11 +125,12 @@ function circleState(){
 }
 let circleTab='chat', circleSearch='';
 function circle(id){return circleState().find(s=>s.id===id)}
-function circleHead(c){return `<div class="sp-detail-head"><div class="sp-head-top">${iconbtn(T('back')==='back'?t('Назад','Back','Wstecz','Zurück','Retour','Atrás'):T('back'),'H.back()','chevron-left')}${H.avatar(L(c.name),c.color)}<div class="sp-grow"><h2>${escL(c.name)}</h2><p>${e(c.members)} ${e(T('members'))} · ${e(T('private'))}</p></div>${iconbtn(c.pinned?T('unpin'):T('pin'),`H.circles.pin('${c.id}')`,'pin')}${iconbtn(T('more'),`H.circles.info('${c.id}')`,'more')}</div><div class="sp-tabs">${['chat','files','events','tasks','polls','album'].map(k=>chip(T(k),`H.circles.tab('${k}')`,circleTab===k)).join('')}</div></div>`}
+function circleHead(c){return `<div class="sp-detail-head"><div class="sp-head-top">${iconbtn(T('back')==='back'?t('Назад','Back','Wstecz','Zurück','Retour','Atrás'):T('back'),'H.back()','chevron-left')}${H.avatar(L(c.name),c.color)}<div class="sp-grow"><h2>${escL(c.name)}</h2><p>${e(c.members)} ${e(T('members'))} · ${e(T('private'))}</p></div>${iconbtn(c.pinned?T('unpin'):T('pin'),`H.circles.pin('${c.id}')`,'pin')}${iconbtn(T('more'),`H.circles.info('${c.id}')`,'more')}</div><div class="sp-tabs">${['chat','files','events','tasks','polls','album','rooms'].map(k=>chip(T(k),`H.circles.tab('${k}')`,circleTab===k)).join('')}</div></div>`}
 function circleBody(c){
+ if(circleTab==='rooms')return voiceRoomList(c);
  if(circleTab==='chat')return `<div class="sp-circle-hero sp-card">${cover(c.art,L(c.name))}<div class="sp-overlay"><strong>${escL(c.name)}</strong><small>${escL(c.description)}</small></div></div><div class="sp-demo">${ico('lock')} ${e(T('demo'))}</div><div class="sp-group-msgs">${c.msgs.map(m=>`<div class="sp-msg-row ${m.me?'mine':''}">${!m.me?H.avatar(m.person,c.color):''}<div class="sp-msg">${!m.me?`<strong>${e(m.person)}</strong>`:''}<p>${escL(m.text)}</p><small>${e(m.time)}</small></div></div>`).join('')}</div><form class="sp-compose" onsubmit="H.circles.send(event)"><input class="input" id="sp-circle-message" maxlength="600" placeholder="${e(t('Написати повідомлення…','Write a message…','Napisz wiadomość…','Nachricht schreiben…','Écrire un message…','Escribe un mensaje…'))}"><button class="primary-btn" type="submit" aria-label="${e(T('send'))}">${ico('send')}</button></form>`;
  if(circleTab==='files')return `<div class="sp-section-head"><h3>${e(T('files'))}</h3>${btn(T('add'),`H.circles.newFile()`,'plus')}</div>${c.files.length?c.files.map(f=>`<button class="sp-file sp-card" onclick="H.circles.download('${f.id}')"><div class="sp-file-icon">${ico('file')}<small>${e(f.format)}</small></div><div class="sp-grow"><b>${e(f.name)}</b><small>${e(f.size)}</small></div>${ico('download')}</button>`).join(''):empty()}`;
- if(circleTab==='events')return `<div class="sp-section-head"><h3>${e(T('events'))}</h3>${btn(T('add'),'H.circles.newEvent()','plus')}</div>${c.events.map(v=>`<article class="sp-event sp-card"><div class="sp-date"><b>${e(v.date.slice(-2))}</b><small>${e(datefmt(v.date))}</small></div><div class="sp-grow"><b>${escL(v.title)}</b><small>${e(v.at)} · ${e(datefmt(v.date))}</small><div class="sp-mini-actions">${btn(v.going?t('✓ Я йду','✓ Going','✓ Idę','✓ Bin dabei','✓ Je viens','✓ Asistiré'):t('Я йду','Join','Dołącz','Teilnehmen','Participer','Asistir'),`H.circles.rsvp('${v.id}')`,'',v.going?'primary-btn':'secondary-btn')}${iconbtn(t('Видалити','Delete','Usuń','Löschen','Supprimer','Eliminar'),`H.circles.remove('events','${v.id}')`,'trash')}</div></div></article>`).join('')||empty()}`;
+ if(circleTab==='events')return `<div class="sp-section-head"><h3>${e(T('events'))}</h3>${btn(T('add'),'H.circles.newEvent()','plus')}</div>${c.events.map(v=>`<article class="sp-event sp-card"><div class="sp-date"><b>${e(v.date.slice(-2))}</b><small>${e(datefmt(v.date))}</small></div><div class="sp-grow"><b>${escL(v.title)}</b><small>${e(v.at)} · ${e(datefmt(v.date))}</small>${v.place?`<small>${ico('map-pin')} ${e(v.place)}</small>`:''}${v.notes?`<p class="sp-event-notes">${e(v.notes)}</p>`:''}<small>${v.going?'1':'0'} · ${e(t('локальних RSVP','local RSVPs','lokalnych RSVP','lokale Zusagen','RSVP locaux','RSVP locales'))}</small><div class="sp-mini-actions">${btn(v.going?t('✓ Я йду','✓ Going','✓ Idę','✓ Bin dabei','✓ Je viens','✓ Asistiré'):t('Я йду','Join','Dołącz','Teilnehmen','Participer','Asistir'),`H.circles.rsvp('${v.id}')`,'',v.going?'primary-btn':'secondary-btn')}${iconbtn(t('Видалити','Delete','Usuń','Löschen','Supprimer','Eliminar'),`H.circles.remove('events','${v.id}')`,'trash')}</div></div></article>`).join('')||empty()}`;
  if(circleTab==='tasks'){let done=c.tasks.filter(v=>v.done).length;return `<div class="sp-section-head"><h3>${e(T('tasks'))}</h3>${btn(T('add'),'H.circles.newTask()','plus')}</div><div class="sp-card sp-progress"><strong>${done} / ${c.tasks.length} ${e(t('завершено','complete','ukończono','erledigt','terminées','completadas'))}</strong><div><i style="width:${c.tasks.length?done/c.tasks.length*100:0}%"></i></div></div>${c.tasks.map(x=>`<div class="sp-card sp-task"><label><input type="checkbox" ${x.done?'checked':''} onchange="H.circles.toggleTask('${x.id}')"><span class="${x.done?'done':''}">${escL(x.text)}</span></label>${iconbtn(t('Видалити','Delete','Usuń','Löschen','Supprimer','Eliminar'),`H.circles.remove('tasks','${x.id}')`,'trash')}</div>`).join('')||empty()}`}
  if(circleTab==='polls')return `<div class="sp-section-head"><h3>${e(T('polls'))}</h3>${btn(T('add'),'H.circles.newPoll()','plus')}</div>${c.polls.map(p=>{const total=p.counts.reduce((a,b)=>a+b,0);return `<article class="sp-card sp-poll"><h3>${escL(p.question)}</h3>${p.options.map((o,i)=>`<button class="sp-option ${p.selected===i?'selected':''}" onclick="H.circles.vote('${p.id}',${i})"><i style="width:${total?p.counts[i]/total*100:0}%"></i><span>${p.selected===i?'✓ ':''}${escL(o)}</span><b>${total?Math.round(p.counts[i]/total*100):0}%</b></button>`).join('')}<small>${total} ${e(T('votes'))}</small></article>`}).join('')||empty()}`;
  if(circleTab==='album')return `<div class="sp-section-head"><h3>${e(T('album'))}</h3><label class="secondary-btn sp-upload-label">${ico('plus')}${e(T('add'))}<input type="file" accept="image/*" onchange="H.circles.uploadPhoto(this)"></label></div><div class="sp-album">${c.photos.map(p=>`<button class="sp-photo" onclick="H.circles.photo('${p.id}')">${p.src?`<img src="${e(p.src)}" alt="${escL(p.caption)}">`:cover(p.style,L(p.caption))}<span>${escL(p.caption)}</span></button>`).join('')}</div>`;
@@ -145,8 +159,8 @@ const circles=H.circles={
  newFile(){H.modal(T('files'),formField(T('title'),input('sp-file-name','Notes.txt'))+formField(t('Текст файлу','File text','Tekst pliku','Dateitext','Texte du fichier','Texto del archivo'),area('sp-file-text'))+formActions('H.circles.addFile()',T('add')))},
  addFile(){const c=current(),name=getval('sp-file-name'),value=getval('sp-file-text');if(!c||!name)return H.toast(T('title'));c.files.push({id:id(),name,format:'TXT',size:`${new Blob([value]).size} B`,text:value});H.closeModal();storeRender()},
  download(fid){const f=current()?.files.find(f=>f.id===fid);if(!f)return;const blob=new Blob([L(f.text)],{type:'text/plain;charset=utf-8'});let url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)},
- newEvent(){H.modal(T('events'),formField(T('title'),input('sp-event-title'))+formField(T('date'),input('sp-event-date','','date',today()))+formField(t('Час','Time','Godzina','Zeit','Heure','Hora'),input('sp-event-time','','time','18:00'))+formActions('H.circles.addEvent()',T('add')))},
- addEvent(){const c=current(),title=getval('sp-event-title'),date=getval('sp-event-date');if(!c||!title||!date)return H.toast(T('title'));c.events.push({id:id(),title,date,at:getval('sp-event-time')||'18:00',going:false});H.closeModal();storeRender()},
+ newEvent(){H.modal(T('events'),formField(T('title'),input('sp-event-title'))+formField(T('date'),input('sp-event-date','','date',today()))+formField(t('Час','Time','Godzina','Zeit','Heure','Hora'),input('sp-event-time','','time','18:00'))+formField(t('Місце зустрічі','Meeting place','Miejsce spotkania','Treffpunkt','Lieu de rencontre','Lugar de encuentro'),input('sp-event-place'))+formField(T('desc'),area('sp-event-notes'))+formActions('H.circles.addEvent()',T('add')))},
+ addEvent(){const c=current(),title=getval('sp-event-title'),date=getval('sp-event-date');if(!c||!title||!date)return H.toast(T('title'));c.events.push({id:id(),title,date,at:getval('sp-event-time')||'18:00',place:getval('sp-event-place'),notes:getval('sp-event-notes'),going:false});H.closeModal();storeRender()},
  rsvp(eid){const v=current()?.events.find(x=>x.id===eid);if(v){v.going=!v.going;storeRender()}},
  newTask(){H.modal(T('tasks'),formField(T('title'),input('sp-task-title'))+formActions('H.circles.addTask()',T('add')))},
  addTask(){const c=current(),value=getval('sp-task-title');if(!c||!value)return H.toast(T('title'));c.tasks.push({id:id(),text:value,done:false});H.closeModal();storeRender()},
@@ -170,7 +184,13 @@ const channels=[
 const channel=id=>channels.find(c=>c.id===id);
 function updateState(){
  if(!H.state.spUpdates)H.state.spUpdates={following:['urb','weekend'],posts:channels.flatMap((c,i)=>c.posts.map((p,j)=>({...p,id:c.id+j,channel:c.id,likes:16+i*11+j*4,liked:false,saved:false,replies:[],time:j?'09:12':'12:40'}))),draft:'',draftTitle:'',places:[],stories:[]};
- return H.state.spUpdates;
+ const u=H.state.spUpdates;
+ if(!Array.isArray(u.userStories))u.userStories=[];
+ if(!u.storyReactions)u.storyReactions={};
+ const old=u.userStories.length;
+ u.userStories=u.userStories.filter(s=>Number.isFinite(s.expires)&&s.expires>Date.now());
+ if(old!==u.userStories.length)H.save();
+ return u;
 }
 let feedTab='following', feedCat='all',feedSearch='';
 function postBy(id){return updateState().posts.find(x=>x.id===id)}
@@ -188,11 +208,11 @@ const places=[
 const updates=H.updates={
  render(){
  const u=updateState();
- const stories=channels.filter(c=>u.following.includes(c.id)).map(c=>`<button class="sp-story ${u.stories.includes(c.id)?'seen':''}" onclick="H.updates.story('${c.id}')"><div>${H.avatar(c.name,c.color)}</div><small>${e(c.name)}</small></button>`).join('');
+ const stories=storyCard(u)+channels.filter(c=>u.following.includes(c.id)).map(c=>`<button class="sp-story ${u.stories.includes(c.id)?'seen':''}" onclick="H.updates.story('${c.id}')"><div>${H.avatar(c.name,c.color)}</div><small>${e(c.name)}</small></button>`).join('');
  const filters=['following','discover','bookmark','places'].map(v=>chip(T(v),`H.updates.tab('${v}')`,feedTab===v)).join('');
  let content='';
  if(feedTab==='discover'){
- content=`<div class="sp-tabs sp-categories">${['all','local','travel','culture','technology','community'].map(v=>chip(T(v),`H.updates.cat('${v}')`,feedCat===v)).join('')}</div><div class="sp-channel-grid">${channels.filter(c=>feedCat==='all'||c.category===feedCat).map(channelCard).join('')}</div>`;
+ content=`${discoveryHero()}<div class="sp-tabs sp-categories">${['all','local','travel','culture','technology','community'].map(v=>chip(T(v),`H.updates.cat('${v}')`,feedCat===v)).join('')}</div><div class="sp-channel-grid">${channels.filter(c=>feedCat==='all'||c.category===feedCat).map(channelCard).join('')}</div>`;
  }else if(feedTab==='places'){
  content=`<div class="sp-demo">${e(t('Вигадані місця · геолокація не використовується','Example places · no location access','Przykładowe miejsca · bez lokalizacji','Beispielorte · kein Standortzugriff','Lieux fictifs · sans localisation','Lugares ficticios · sin geolocalización'))}</div><div class="sp-channel-grid">${places.map(p=>`<article class="sp-card sp-channel-card"><button class="sp-channel-cover" onclick="H.updates.place('${p.id}')">${cover(p.art,p.name)}</button><div class="sp-channel-info"><div class="sp-grow"><strong>${e(p.name)}</strong><small>${escL(p.type)}</small></div></div>${btn(u.places.includes(p.id)?T('bookmark'):T('save'),`H.updates.savePlace('${p.id}')`,'bookmark')}</article>`).join('')}</div>`;
  }else{
@@ -220,11 +240,145 @@ const updates=H.updates={
  reply(ev,id){ev.preventDefault();const p=postBy(id),v=getval('sp-post-reply');if(!p||!v)return;p.replies.push(v);storeRender()},
  postMenu(id){const p=postBy(id);if(!p)return;H.modal(L(p.title),`<div class="sp-stack">${btn(T('bookmark'),`H.closeModal();H.updates.bookmark('${id}')`,'bookmark')}${btn(T('comments'),`H.closeModal();H.updates.openPost('${id}')`,'message-circle')}${p.channel!=='self'?btn(channelName(p),`H.closeModal();H.updates.openChannel('${p.channel}')`):btn(t('Видалити','Delete','Usuń','Löschen','Supprimer','Eliminar'),`H.updates.remove('${id}')`,'trash')}</div>`)},
  remove(id){const u=updateState(),p=postBy(id);if(p?.channel==='self'){u.posts=u.posts.filter(v=>v.id!==id);H.detail=null;H.closeModal();storeRender()}},
- story(id){const u=updateState(),c=channel(id);if(!c)return;if(!u.stories.includes(id))u.stories.push(id);H.save();H.render();H.modal(c.name,`<div class="sp-story-view">${cover(c.art,c.name)}<div><small>${e(t('Сьогодні','Today','Dziś','Heute','Aujourd’hui','Hoy'))}</small><h2>${escL(c.desc)}</h2></div></div>${btn(t('Відкрити канал','Open channel','Otwórz kanał','Kanal öffnen','Ouvrir la chaîne','Abrir canal'),`H.closeModal();H.updates.openChannel('${id}')`,'','primary-btn')}`)},
+ story(id){openStory(id)},
  creator(){const u=updateState();H.modal(T('creator'),`<div class="sp-demo">${e(T('demo'))}</div>`+formField(T('title'),input('sp-post-title','', 'text',u.draftTitle))+formField(T('post'),area('sp-post-body','',u.draft))+`<div class="sp-form-actions">${btn(T('draft'),'H.updates.draft()')}${btn(T('publish'),'H.updates.publish()','','primary-btn')}</div>`)},
  draft(){const u=updateState();u.draftTitle=getval('sp-post-title');u.draft=getval('sp-post-body');H.save();H.closeModal();H.toast(T('draft')+' ✓')},
  publish(){const u=updateState(),title=getval('sp-post-title'),body=getval('sp-post-body');if(!title||!body)return H.toast(T('title'));u.posts.unshift({id:id(),title,body,art:'studio',channel:'self',likes:0,liked:false,saved:false,replies:[],time:time()});u.draft='';u.draftTitle='';feedTab='following';H.detail=null;H.closeModal();storeRender();H.toast(T('publish')+' ✓')},
  place(id){const p=places.find(x=>x.id===id);if(!p)return;H.modal(p.name,`<div class="sp-info-art">${cover(p.art,p.name)}</div><p>${escL(p.type)} · ${e(T('demo'))}</p>${btn(T('save'),`H.closeModal();H.updates.savePlace('${id}')`,'bookmark','primary-btn')}`)},
  savePlace(id){const u=updateState();u.places=u.places.includes(id)?u.places.filter(v=>v!==id):[...u.places,id];storeRender()}
 };
+// 2.0 — local, expiring stories and explicitly simulated voice rooms.
+const DAY=86400000, SLIDE_MS=8000;
+let storySession=null,storyTick=null,storyPhoto='',storyPhotoToken=0;
+const ownLabel=()=>t('Ви','You','Ty','Du','Vous','Tú');
+function storyCard(u){
+ const latest=u.userStories.at(-1);
+ const label=latest?T('myStory'):T('newStory');
+ return `<button class="sp-story sp-own-story ${latest?'':'sp-no-story'}" onclick="${latest?"H.updates.story('self')":"H.updates.newStory()"}"><div class="sp-own-ring">${latest?(latest.src?`<img class="sp-story-thumb" src="${e(latest.src)}" alt="">`:H.avatar(ownLabel(),'#5479c9')):H.avatar(ownLabel(),'#5479c9')}<span class="sp-story-plus">+</span></div><small>${e(label)}</small></button>${latest?`<button class="sp-story-add sp-new-story" onclick="H.updates.newStory()" aria-label="${e(T('newStory'))}">${ico('plus')}<span>${e(T('newStory'))}</span></button>`:''}`;
+}
+function discoveryHero(){
+ const c=channel('weekend'),p=updateState().posts.find(p=>p.channel==='weekend');
+ return `<button class="sp-discover-hero" onclick="H.updates.openChannel('weekend')">${cover('mountains',c.name)}<div><span class="sp-editorial">${ico('sparkles')} ${e(t('Вибір редакції · демо','Editor’s pick · demo','Wybór redakcji · demo','Redaktionstipp · Demo','Choix de la rédaction · démo','Selección editorial · demo'))}</span><h2>${escL(p?.title||c.desc)}</h2><p>${e(c.name)} · ${e(T('discover'))} →</p></div></button>`;
+}
+function storySlides(owner){
+ const u=updateState();
+ if(owner==='self')return u.userStories.map(s=>({...s,own:true,title:ownLabel()}));
+ const c=channel(owner);if(!c)return [];
+ const posts=u.posts.filter(p=>p.channel===owner).slice(0,2);
+ return [{id:'intro-'+owner,title:c.name,art:c.art,caption:c.desc,channel:owner},...posts.map(p=>({id:'story-'+p.id,title:p.title,caption:p.body,art:p.art,channel:owner}))];
+}
+function clearStoryTick(){if(storyTick!==null){clearInterval(storyTick);storyTick=null}}
+function storyStop(close=true){clearStoryTick();storySession=null;if(close)H.closeModal()}
+function openStory(owner,index=0){
+ const slides=storySlides(owner);
+ if(!slides.length)return owner==='self'?updates.newStory():undefined;
+ storyStop(false);const u=updateState();
+ if(owner!=='self'&&!u.stories.includes(owner))u.stories.push(owner);
+ H.save();H.render();storySession={owner,index,elapsed:0,paused:false,last:Date.now(),slides};
+ renderStory();
+}
+function renderStory(){
+ const ss=storySession;if(!ss)return;
+ const slide=ss.slides[ss.index];if(!slide)return storyStop();
+ const author=ss.owner==='self'?ownLabel():channel(ss.owner)?.name||'Homin';
+ const u=updateState(),reaction=u.storyReactions[slide.id]||'';
+ const reactionRow=slide.own?btn(t('Перегляди','Views','Wyświetlenia','Aufrufe','Vues','Vistas')+' · '+(slide.views||0),'H.updates.storyViews()','users','sp-story-action'):`<div class="sp-story-reactions">${['❤️','👏','🔥','✨'].map(r=>`<button class="${r===reaction?'selected':''}" aria-label="${e(t('Реакція','Reaction','Reakcja','Reaktion','Réaction','Reacción')+' '+r)}" onclick="H.updates.reactStory('${r}',this)">${r}</button>`).join('')}</div>`;
+ H.modal(author,`<div class="sp-story-hero" id="sp-story-stage"><div class="sp-story-stage-media">${slide.src?`<img src="${e(slide.src)}" alt="">`:cover(slide.art||'studio',L(slide.title))}</div><div class="sp-story-shade"></div><div class="sp-story-progress">${ss.slides.map((_,i)=>`<span><i style="width:${i<ss.index?100:0}%;" ${i===ss.index?'id="sp-story-timer"':''}></i></span>`).join('')}</div><div class="sp-story-top"><div>${H.avatar(author,'#5577c9')}<span><b>${e(author)}</b><small>${e(slide.own?t('Локальна історія','Local story','Relacja lokalna','Lokale Story','Story locale','Historia local'):t('Приклад · сьогодні','Example · today','Przykład · dziś','Beispiel · heute','Exemple · aujourd’hui','Ejemplo · hoy'))}</small></span></div><div>${iconbtn(t('Пауза','Pause','Pauza','Pause','Pause','Pausa'),'H.updates.pauseStory()','pause')}${iconbtn(T('close'),'H.updates.closeStory()','close')}</div></div><div class="sp-story-hit"><button aria-label="${e(t('Попередня','Previous','Poprzednia','Zurück','Précédente','Anterior'))}" onclick="H.updates.stepStory(-1)">‹</button><button aria-label="${e(t('Наступна','Next','Następna','Weiter','Suivante','Siguiente'))}" onclick="H.updates.stepStory(1)">›</button></div><div class="sp-story-caption"><h2>${escL(slide.title)}</h2><p>${escL(slide.caption||'')}</p>${reactionRow}<div class="sp-story-count">${ss.index+1} / ${ss.slides.length}</div></div></div>${slide.own?btn(t('Видалити історію','Delete story','Usuń relację','Story löschen','Supprimer la story','Eliminar historia'),'H.updates.deleteStory()','trash','secondary-btn'):btn(t('Відкрити канал','Open channel','Otwórz kanał','Kanal öffnen','Ouvrir la chaîne','Abrir canal'),`H.updates.closeStory();H.updates.openChannel('${ss.owner}')`,'','primary-btn')}`);
+ clearStoryTick();ss.last=Date.now();storyTick=setInterval(()=>{
+  if(!storySession||!get('sp-story-stage'))return storyStop(false);
+  if(storySession.paused)return;
+  const now=Date.now();storySession.elapsed+=now-storySession.last;storySession.last=now;
+  const bar=get('sp-story-timer');if(bar)bar.style.width=Math.min(100,100*storySession.elapsed/SLIDE_MS)+'%';
+  if(storySession.elapsed>=SLIDE_MS)updates.stepStory(1);
+ },80);
+}
+Object.assign(updates,{
+ newStory(){
+  storyStop(false);storyPhoto='';storyPhotoToken++;
+  H.modal(T('newStory'),`<div class="sp-story-compose-preview" id="sp-story-preview">${cover('studio','Homin')}<span>Homin · 24h</span></div><div class="sp-demo">${e(T('demo'))} · ${e(t('Зникає через 24 години','Expires after 24 hours','Znika po 24 godzinach','Verfällt nach 24 Stunden','Expire après 24 heures','Caduca en 24 horas'))}</div>`+formField(T('caption'),area('sp-story-caption'))+formField(t('Фото (необов’язково)','Photo (optional)','Zdjęcie (opcjonalne)','Foto (optional)','Photo (facultative)','Foto (opcional)'),`<input class="input" type="file" id="sp-story-file" accept="image/jpeg,image/png,image/webp" onchange="H.updates.storyFile(this)">`)+formActions('H.updates.publishStory()',T('publish')));
+ },
+ storyFile(input){
+  const f=input.files[0],token=++storyPhotoToken;if(!f)return;
+  if(f.size>400000||!/^image\/(jpeg|png|webp)$/.test(f.type)){input.value='';return H.toast(t('Фото JPG/PNG/WebP до 400 КБ','JPG/PNG/WebP up to 400 KB','Zdjęcie do 400 KB','Foto bis 400 KB','Photo jusqu’à 400 Ko','Foto de hasta 400 KB'))}
+  const reader=new FileReader();reader.onload=()=>{if(token!==storyPhotoToken||!get('sp-story-preview'))return;storyPhoto=String(reader.result);get('sp-story-preview').innerHTML=`<img src="${e(storyPhoto)}" alt=""><span>Homin · 24h</span>`};reader.readAsDataURL(f);
+ },
+ publishStory(){
+  const u=updateState(),caption=getval('sp-story-caption');
+  if(!caption&&!storyPhoto)return H.toast(T('caption'));
+  if(u.userStories.length>=4)return H.toast(t('До 4 активних історій','Up to four active stories','Do 4 aktywnych relacji','Bis zu 4 aktive Storys','4 stories actives maximum','Hasta 4 historias activas'));
+  const now=Date.now(),s={id:id(),caption:caption.slice(0,600),src:storyPhoto,art:'studio',created:now,expires:now+DAY,views:0};
+  u.userStories.push(s);storyPhoto='';storyPhotoToken++;H.closeModal();feedTab='following';H.detail=null;storeRender();H.toast(T('publish')+' ✓');
+ },
+ stepStory(delta){
+  const ss=storySession;if(!ss)return;const next=ss.index+delta;
+  if(next<0){ss.elapsed=0;ss.last=Date.now();return renderStory()}
+  if(next>=ss.slides.length)return storyStop();
+  ss.index=next;ss.elapsed=0;ss.last=Date.now();ss.paused=false;renderStory();
+ },
+ pauseStory(){
+  if(!storySession)return;const ss=storySession;
+  ss.paused=!ss.paused;ss.last=Date.now();
+  const b=get('sp-story-stage')?.querySelector('.sp-story-top button');if(b){b.innerHTML=ico(ss.paused?'play':'pause');b.setAttribute('aria-label',ss.paused?t('Продовжити','Resume','Wznów','Fortsetzen','Reprendre','Reanudar'):t('Пауза','Pause','Pauza','Pause','Pause','Pausa'))}
+ },
+ closeStory(){storyStop()},
+ reactStory(reaction,button){
+  const ss=storySession,slide=ss?.slides[ss.index];if(!slide||slide.own)return;
+  const u=updateState();if(u.storyReactions[slide.id]===reaction)delete u.storyReactions[slide.id];else u.storyReactions[slide.id]=reaction;H.save();
+  const row=button?.parentNode;if(row)row.querySelectorAll('button').forEach(b=>b.classList.toggle('selected',b.textContent===u.storyReactions[slide.id]));
+  H.toast(reaction);
+ },
+ storyViews(){
+  const ss=storySession,slide=ss?.slides[ss.index];if(!slide?.own)return;
+  storyStop(false);H.modal(t('Перегляди','Views','Wyświetlenia','Aufrufe','Vues','Vistas'),`<div class="sp-story-insights"><strong>${slide.views||0}</strong><p>${e(t('Реальних переглядів у локальній демоверсії немає. Нижче приклад вигляду списку переглядів.','No real views in the local demo. Below is an example viewer list.','Brak rzeczywistych wyświetleń w demo. Poniżej przykładowa lista.','Keine echten Aufrufe im lokalen Demo. Darunter eine Beispielliste.','Aucune vue réelle dans la démo locale. Voici une liste fictive.','No hay vistas reales en la demo local. A continuación una lista de ejemplo.'))}</p></div><div class="sp-demo">${e(T('simulated'))}</div>${['Марко','Софія','Аліна'].map((name,i)=>`<div class="list-row">${H.avatar(name,'#5479c9')}<div class="row-main"><span class="row-title">${e(name)}</span></div><span>${i===0?'❤️':i===1?'✨':'👀'}</span></div>`).join('')}${btn(T('close'),'H.closeModal()')}`);
+ },
+ deleteStory(){
+  const ss=storySession,slide=ss?.slides[ss.index];if(!slide?.own)return;
+  const u=updateState();u.userStories=u.userStories.filter(s=>s.id!==slide.id);storyStop();storeRender();
+ }
+});
+function roomState(c){
+ if(!Array.isArray(c.rooms))c.rooms=[
+  {id:'room-coffee',title:['Розмова за кавою','Coffee talk','Rozmowa przy kawie','Kaffeegespräch','Discussion café','Charla con café'],topic:['Неформальна зустріч','Informal meetup','Nieformalne spotkanie','Lockeres Treffen','Rencontre informelle','Encuentro informal'],created:0,people:c.names.slice(0,4),color:'#5479c9'},
+  {id:'room-plans',title:['Плани тижня','Weekly plans','Plany tygodnia','Wochenpläne','Projets de la semaine','Planes de la semana'],topic:['Обмін ідеями та координація','Ideas and coordination','Pomysły i koordynacja','Ideen und Koordination','Idées et coordination','Ideas y coordinación'],created:0,people:c.names.slice(0,3),color:'#388981'}
+ ];
+ if(!Array.isArray(c.roomHistory))c.roomHistory=[];
+ return c;
+}
+let liveRoom=null,roomTick=null;
+function voiceRoomList(c){
+ roomState(c);
+ return `<div class="sp-section-head"><h3>${e(T('rooms'))}</h3>${btn(T('new'),'H.circles.newRoom()','plus')}</div><div class="sp-room-intro"><span>${ico('mic')}</span><div><b>${e(t('Говоріть без поспіху','Talk at your own pace','Rozmawiaj bez pośpiechu','Reden ohne Eile','Parlez à votre rythme','Habla a tu ritmo'))}</b><p>${e(T('simulated'))}</p></div></div>${c.rooms.map(r=>`<article class="sp-card sp-voice-card"><div class="sp-room-banner"><span class="sp-room-wave">${[1,2,3,4,5,6,7].map(i=>`<i style="--n:${i}"></i>`).join('')}</span><span class="sp-room-tag">● ${e(t('Демо-кімната','Demo room','Pokój demo','Demo-Raum','Salon démo','Sala demo'))}</span></div><div class="sp-room-body"><h3>${escL(r.title)}</h3><p>${escL(r.topic)}</p><div class="sp-room-avatars">${r.people.map(n=>H.avatar(n,r.color)).join('')}<small>${r.people.length} ${e(t('демо-учасників','demo participants','uczestników demo','Demo-Teilnehmer','participants démo','participantes demo'))}</small></div>${btn(T('join'),`H.circles.joinRoom('${r.id}')`,'','primary-btn')}</div></article>`).join('')}<div class="sp-section-head"><h3>${e(T('history'))}</h3></div>${c.roomHistory.slice(0,6).map(h=>`<div class="sp-card sp-history-row">${ico('clock')}<div class="sp-grow"><strong>${escL(h.title)}</strong><small>${e(datefmt(h.date))} · ${e(h.time)}</small></div><span>${Math.max(0,Math.floor(h.duration||0))} s</span></div>`).join('')||empty()}`;
+}
+function stopRoom(close=true){
+ if(roomTick!==null){clearInterval(roomTick);roomTick=null}
+ if(liveRoom){const history=roomState(liveRoom.circle).roomHistory;const h=history.find(v=>v.id===liveRoom.logId);if(h){h.duration=(Date.now()-liveRoom.started)/1000;H.save()}liveRoom=null}
+ if(close)H.closeModal();
+}
+function roomModal(){
+ const s=liveRoom;if(!s)return;
+ const r=s.room,people=r.people;
+ H.modal(L(r.title),`<div class="sp-room-screen" id="sp-room-screen"><span class="sp-room-badge">● ${e(T('simulated'))}</span><h2>${escL(r.title)}</h2><p>${escL(r.topic)}</p><div class="sp-room-clock"><i></i><span id="sp-room-timer">00:00</span></div><div class="sp-room-label">${e(T('speaker'))}</div><div class="sp-room-people">${people.slice(0,2).map((n,i)=>`<div class="sp-person ${i===0?'talking':''}"><div>${H.avatar(n,r.color)}<i></i></div><b>${e(n)}</b><small>${e(T('speaker'))} · demo</small></div>`).join('')}${s.speaker?`<div class="sp-person ${s.mic?'talking':''}"><div>${H.avatar(ownLabel(),'#5479c9')}<i></i></div><b>${e(ownLabel())}</b><small>${e(T('speaker'))} · ${s.mic?'ON':'OFF'}</small></div>`:''}</div><div class="sp-room-label">${e(T('listener'))}</div><div class="sp-room-people">${people.slice(2).map(n=>`<div class="sp-person"><div>${H.avatar(n,r.color)}</div><b>${e(n)}</b><small>demo</small></div>`).join('')}${!s.speaker?`<div class="sp-person"><div>${H.avatar(ownLabel(),'#5479c9')}</div><b>${e(ownLabel())}</b><small>${s.hand?'✋ ':''}${e(T('listener'))}</small></div>`:''}</div><div class="sp-room-controls"><button class="${s.mic?'selected':''}" onclick="H.circles.roomMic()" aria-pressed="${s.mic}">${ico(s.mic?'mic':'mic-off')}<span>${e(t('Мікрофон · демо','Microphone · demo','Mikrofon · demo','Mikrofon · Demo','Micro · démo','Micrófono · demo'))}</span></button><button class="${s.hand?'selected':''}" onclick="H.circles.roomHand()" aria-pressed="${s.hand}"><span class="sp-hand-icon">✋</span><span>${e(t('Підняти руку','Raise hand','Podnieś rękę','Hand heben','Lever la main','Levantar mano'))}</span></button><button class="${s.speaker?'selected':''}" onclick="H.circles.roomSpeaker()" aria-pressed="${s.speaker}">${ico('users')}<span>${e(s.speaker?T('listener'):T('speaker'))}</span></button></div>${btn(T('leave'),'H.circles.leaveRoom()','calls','sp-leave-room')}</div>`
+ );
+ if(roomTick!==null)clearInterval(roomTick);
+ const tick=()=>{const el=get('sp-room-timer');if(!liveRoom||!el)return stopRoom(false);const elapsed=Math.floor((Date.now()-liveRoom.started)/1000);el.textContent=String(Math.floor(elapsed/60)).padStart(2,'0')+':'+String(elapsed%60).padStart(2,'0')};
+ tick();roomTick=setInterval(tick,1000);
+}
+Object.assign(circles,{
+ newRoom(){
+  H.modal(T('rooms'),`<div class="sp-demo">${e(T('simulated'))}</div>`+formField(T('title'),input('sp-room-name'))+formField(T('desc'),area('sp-room-topic'))+formActions('H.circles.createRoom()',T('new')));
+ },
+ createRoom(){
+  const c=current(),title=getval('sp-room-name');if(!c||!title)return H.toast(T('title'));
+  roomState(c).rooms.push({id:id(),title,topic:getval('sp-room-topic'),created:Date.now(),people:c.names.filter(x=>x!==ownLabel()).slice(0,4),color:'#5677c2'});H.closeModal();storeRender();
+ },
+ joinRoom(rid){
+  const c=current();if(!c)return;const r=roomState(c).rooms.find(x=>x.id===rid);if(!r)return;
+  stopRoom(false);const logId=id();c.roomHistory.unshift({id:logId,title:r.title,date:today(),time:time(),duration:0});
+  liveRoom={circle:c,room:r,started:Date.now(),logId,mic:false,speaker:false,hand:false};H.save();roomModal();
+ },
+ roomMic(){if(!liveRoom)return;if(!liveRoom.speaker)return H.toast(t('Спочатку оберіть роль спікера','Select speaker role first','Najpierw wybierz rolę mówcy','Zuerst Sprecherrolle wählen','Choisissez le rôle intervenant','Elige el rol de ponente'));liveRoom.mic=!liveRoom.mic;roomModal()},
+ roomHand(){if(!liveRoom)return;liveRoom.hand=!liveRoom.hand;roomModal()},
+ roomSpeaker(){if(!liveRoom)return;liveRoom.speaker=!liveRoom.speaker;liveRoom.hand=false;if(!liveRoom.speaker)liveRoom.mic=false;roomModal()},
+ leaveRoom(){stopRoom();storeRender();H.toast(T('leave')+' ✓')}
+});
 })();

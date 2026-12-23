@@ -108,6 +108,46 @@
     close:['Закрити','Close','Zamknij','Schließen','Fermer','Cerrar'],
     online:['На зв’язку','Online','Online','Online','En ligne','En línea']
   };
+  Object.assign(T,{
+    groupCall:['Груповий дзвінок','Group call','Połączenie grupowe','Gruppenanruf','Appel de groupe','Llamada grupal'],
+    incomingDemo:['Вхідний дзвінок · демо','Incoming call demo','Przychodzące · demo','Eingehender Anruf · Demo','Appel entrant · démo','Llamada entrante · demo'],
+    simulateIncoming:['Симуляція вхідного дзвінка','Simulate incoming call','Symuluj połączenie przychodzące','Eingehenden Anruf simulieren','Simuler un appel entrant','Simular llamada entrante'],
+    accept:['Прийняти','Accept','Odbierz','Annehmen','Accepter','Aceptar'],
+    decline:['Відхилити','Decline','Odrzuć','Ablehnen','Refuser','Rechazar'],
+    incomingCall:['Вхідний дзвінок…','Incoming call…','Połączenie przychodzące…','Eingehender Anruf…','Appel entrant…','Llamada entrante…'],
+    choosePeople:['Оберіть учасників','Choose participants','Wybierz uczestników','Teilnehmer auswählen','Choisir les participants','Elegir participantes'],
+    twoPeople:['Оберіть щонайменше двох учасників','Choose at least two participants','Wybierz co najmniej dwóch uczestników','Mindestens zwei Teilnehmer auswählen','Choisissez au moins deux participants','Elige al menos dos participantes'],
+    participants:['Учасники','Participants','Uczestnicy','Teilnehmende','Participants','Participantes'],
+    reactions:['Реакції','Reactions','Reakcje','Reaktionen','Réactions','Reacciones'],
+    cameraView:['Симуляція камери','Simulated camera','Symulacja kamery','Simulierte Kamera','Caméra simulée','Cámara simulada'],
+    cameraOff:['Камера вимкнена','Camera off','Kamera wyłączona','Kamera aus','Caméra désactivée','Cámara desactivada'],
+    self:['Ви','You','Ty','Du','Vous','Tú'],
+    cover:['Обкладинка профілю','Profile cover','Okładka profilu','Profilbild-Hintergrund','Couverture du profil','Portada del perfil'],
+    photo:['Фото профілю','Profile photo','Zdjęcie profilowe','Profilfoto','Photo de profil','Foto de perfil'],
+    addPhoto:['Вибрати фото','Choose photo','Wybierz zdjęcie','Foto auswählen','Choisir une photo','Elegir foto'],
+    removePhoto:['Прибрати фото','Remove photo','Usuń zdjęcie','Foto entfernen','Supprimer la photo','Eliminar foto'],
+    photoLimit:['Лише JPEG, PNG або WebP до 256 КБ','JPEG, PNG or WebP up to 256 KB','JPEG, PNG lub WebP do 256 KB','JPEG, PNG oder WebP bis 256 KB','JPEG, PNG ou WebP jusqu’à 256 Ko','JPEG, PNG o WebP hasta 256 KB'],
+    profileLocal:['Фото й обкладинка зберігаються лише у цьому браузері.','Photo and cover are only stored in this browser.','Zdjęcie i okładka są zapisane tylko w tej przeglądarce.','Foto und Cover bleiben nur in diesem Browser.','Photo et couverture restent dans ce navigateur.','La foto y portada se guardan solo en este navegador.'],
+    themes:['Теми оформлення','Theme presets','Motywy','Designvorlagen','Thèmes prédéfinis','Temas predefinidos'],
+    accent:['Акцентний колір','Accent color','Kolor akcentu','Akzentfarbe','Couleur d’accent','Color de acento'],
+    density:['Щільність інтерфейсу','Interface density','Gęstość interfejsu','Oberflächendichte','Densité de l’interface','Densidad de interfaz'],
+    comfortable:['Комфортна','Comfortable','Wygodna','Komfortabel','Confortable','Cómoda'],
+    compact:['Компактна','Compact','Kompaktowa','Kompakt','Compacte','Compacta'],
+    motion:['Анімації','Animations','Animacje','Animationen','Animations','Animaciones'],
+    media:['Спільні медіа','Shared media','Udostępnione multimedia','Geteilte Medien','Médias partagés','Medios compartidos'],
+    mediaDesc:['Фотографії та вкладення','Photos and attachments','Zdjęcia i załączniki','Fotos und Anhänge','Photos et pièces jointes','Fotos y adjuntos'],
+    intel:['Homin Intelligence','Homin Intelligence','Homin Intelligence','Homin Intelligence','Homin Intelligence','Homin Intelligence'],
+    intelDesc:['Розумний помічник','Intelligent assistant','Inteligentny asystent','Intelligenter Assistent','Assistant intelligent','Asistente inteligente'],
+    noMedia:['Поки немає спільних медіа','No shared media yet','Brak wspólnych multimediów','Noch keine geteilten Medien','Aucun média partagé','Aún no hay medios compartidos']
+  });
+  const covers=[
+    {id:'aurora',colors:'#18568d,#73c9b1,#a7a9f0',name:['Сяйво','Aurora','Zorza','Aurora','Aurore','Aurora']},
+    {id:'dawn',colors:'#b65f70,#e8b68e,#d6d4b9',name:['Світанок','Dawn','Świt','Morgendämmerung','Aube','Amanecer']},
+    {id:'marine',colors:'#14315b,#2b83a1,#7ac7ca',name:['Море','Marine','Morze','Meer','Mer','Mar']},
+    {id:'forest',colors:'#315952,#749c72,#d6ca8e',name:['Ліс','Forest','Las','Wald','Forêt','Bosque']},
+    {id:'lavender',colors:'#615b9a,#b399da,#ddd4ef',name:['Лаванда','Lavender','Lawenda','Lavendel','Lavande','Lavanda']},
+    {id:'midnight',colors:'#141d38,#3c4c82,#667bba',name:['Опівніч','Midnight','Północ','Mitternacht','Minuit','Medianoche']}
+  ];
   const contacts = [
     {name:'Софія Марченко',nameInt:'Sofia Marchenko',color:'#a66b86'},
     {name:'Максим Коваленко',nameInt:'Maksym Kovalenko',color:'#427f9a'},
@@ -115,7 +155,7 @@
     {name:'Олександр Мороз',nameInt:'Oleksandr Moroz',color:'#6b8a6d'}
   ];
   const makeId = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
-  const baseProfile = {name:'Алекс',handle:'alex.homin',bio:'',status:'available',color:'#5267da'};
+  const baseProfile = {name:'Алекс',handle:'alex.homin',bio:'',status:'available',color:'#5267da',cover:'aurora',photo:''};
   const defaults = {
     profile:baseProfile,
     quiet:0, notify:true, previews:true, sounds:true, mentions:false, updates:true, lowData:false,
@@ -141,6 +181,9 @@
   const refresh=()=>{H.save();H.render()};
   const callName=x=>Array.isArray(x.nameLocale)?t(...x.nameLocale):(H.state.lang!=='uk'&&x.nameInt?x.nameInt:(x.nameUk||x.name));
   const callAvatar=x=>H.avatar(callName(x),x.color,{group:!!x.group,portrait:!x.group});
+  const coverCss=p=>'linear-gradient(136deg,'+(covers.find(x=>x.id===p.cover)||covers[0]).colors+')';
+  const safePhoto=v=>/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(v||'')?v:'';
+  const profileAvatar=p=>safePhoto(p.photo)?`<span class="avatar hp-photo"><img src="${esc(safePhoto(p.photo))}" alt="${esc(p.name)}"></span>`:H.avatar(p.name,p.color,{portrait:true});
   const openPage=page=>{H.detail=page;H.render()};
   const page=(title,body)=>`<header class="detail-header hp-detail-header"><button class="icon-btn mobile-back" type="button" aria-label="${esc(A('back'))}" ${data('back')}>${icon('arrow-left')}</button><div class="hp-detail-title">${esc(A(title))}</div></header><div class="detail-body hp-page">${body}</div>`;
   const section=(title,inside)=>`<section class="hp-section"><div class="section-label">${esc(A(title))}</div><div class="hp-section-card">${inside}</div></section>`;
@@ -150,16 +193,16 @@
   const listPages = [
     ['profile','user','editProfile'],['status','smile','status'],['quiet','moon','quiet'],['language','globe','language'],
     ['appearance','sun','appearance'],['notifications','bell','notifications'],['privacy','shield','privacy'],['devices','monitor','devices'],
-    ['vault','lock','vault'],['storage','database','storage'],['plus','star','plus'],['help','info','help']
+    ['vault','lock','vault'],['storage','database','storage'],['media','image','media'],['intel','sparkles','intel'],['plus','star','plus'],['help','info','help']
   ];
   function renderMe(){
     let p=S().profile;
     let lang=(H.langs||[]).find(x=>x.code===H.state.lang);
     const quiet=S().quiet===-1 || S().quiet>Date.now();
-    let hero=`<div class="hp-profile-hero"><span class="hp-profile-avatar">${H.avatar(p.name,p.color)}</span><div class="hp-profile-name">${esc(p.name)}</div><div class="hp-profile-handle">@${esc(p.handle)}</div><div class="hp-status-pill"><i></i>${esc(A(p.status))}</div>${act('page','edit','secondary-btn','editProfile')}</div>`;
-    const sub={status:A(p.status),quiet:A(quiet?'active':'off'),language:lang?.name||H.state.lang,appearance:A(H.state.theme||'auto'),vault:A('vaultDesc'),plus:A('plusDesc')};
+    let hero=`<div class="hp-profile-hero"><div class="hp-profile-cover" style="background:${coverCss(p)}"></div><span class="hp-profile-avatar">${profileAvatar(p)}</span><div class="hp-profile-name">${esc(p.name)}</div><div class="hp-profile-handle">@${esc(p.handle)}</div>${p.bio?`<div class="hp-profile-bio">${esc(p.bio)}</div>`:''}<div class="hp-status-pill"><i></i>${esc(A(p.status))}</div>${act('page','edit','secondary-btn','editProfile')}</div>`;
+    const sub={status:A(p.status),quiet:A(quiet?'active':'off'),language:lang?.name||H.state.lang,appearance:A(H.state.theme||'auto'),vault:A('vaultDesc'),plus:A('plusDesc'),media:A('mediaDesc'),intel:A('intelDesc')};
     const entries=range=>range.map(([key,sym,dest])=>row(key,'page',dest,sym,sub[key]||'')).join('');
-    H.setList(heading('me','settings')+`<div class="hp-scroll">${hero}${section('account',entries(listPages.slice(0,3)))}${section('general',entries(listPages.slice(3,6)))}${section('privacy',entries(listPages.slice(6,10)))}${section('help',entries(listPages.slice(10)))}<div class="hp-foot">HOMIN · 1.0 · ${esc(A('demo'))}</div></div>`);
+    H.setList(heading('me','settings')+`<div class="hp-scroll">${hero}${section('account',entries(listPages.slice(0,3)))}${section('general',entries(listPages.slice(3,6)))}${section('privacy',entries(listPages.slice(6,10)))} ${section('media',entries(listPages.slice(10,12)))}${section('help',entries(listPages.slice(12)))}<div class="hp-foot">HOMIN · 2.0 · ${esc(A('demo'))}</div></div>`);
     const body=renderPage(H.detail||'editProfile');
     H.setDetail(body);
   }
@@ -168,7 +211,7 @@
     let body='';
     switch(id){
       case 'editProfile':
-        body=`<div class="hp-large-avatar">${H.avatar(p.name,p.color)}</div><form id="hp-profile-form" class="hp-form">
+        body=`<div class="hp-cover-editor" style="background:${coverCss(p)}"><div class="hp-large-avatar">${profileAvatar(p)}</div></div><div class="hp-vault-actions"><label class="secondary-btn hp-file-label">${esc(A('addPhoto'))}<input type="file" id="hp-profile-photo" accept="image/png,image/jpeg,image/webp" hidden></label>${p.photo?act('removePhoto','removePhoto'): ''}</div><div class="section-label">${esc(A('cover'))}</div><div class="hp-cover-swatches">${covers.map(c=>`<button type="button" class="${p.cover===c.id?'chosen':''}" style="background:linear-gradient(136deg,${c.colors})" ${data('cover',c.id)} aria-label="${esc(t(...c.name))}"><span>${esc(t(...c.name))}</span></button>`).join('')}</div><form id="hp-profile-form" class="hp-form">
         <label>${esc(A('name'))}<input class="input" name="name" maxlength="48" required value="${esc(p.name)}"></label>
         <label>${esc(A('username'))}<input class="input" name="handle" maxlength="24" pattern="[A-Za-z0-9_.]{2,24}" required value="${esc(p.handle)}"></label>
         <label>${esc(A('about'))}<textarea class="input" name="bio" maxlength="180" rows="3">${esc(p.bio)}</textarea></label>
@@ -180,7 +223,7 @@
       case 'language':
         body=section('language',(H.langs?.length?H.langs:[{code:'uk',name:'Українська',flag:'🇺🇦'},{code:'en',name:'English',flag:'🇬🇧'},{code:'pl',name:'Polski',flag:'🇵🇱'},{code:'de',name:'Deutsch',flag:'🇩🇪'},{code:'fr',name:'Français',flag:'🇫🇷'},{code:'es',name:'Español',flag:'🇪🇸'}]).map(l=>`<button type="button" class="list-row hp-row" ${data('lang',l.code)}><span class="hp-row-icon hp-flag">${esc(l.flag||'🌐')}</span><span class="row-main"><span class="row-title">${esc(l.name)}</span></span>${H.state.lang===l.code?'<span class="hp-tick">✓</span>':''}</button>`).join(''));break;
       case 'appearance':
-        body=`<div class="hp-theme-grid">${['light','dark','auto'].map(k=>`<button type="button" class="hp-theme-choice ${H.state.theme===k?'chosen':''}" ${data('theme',k)}><span class="hp-theme-thumb ${k}"><i></i><i></i><i></i><i></i></span><b>${esc(A(k))}</b></button>`).join('')}</div>`;break;
+        body=(H.design?.themes?.length?`<div class="section-label">${esc(A('themes'))}</div><div class="hp-design-grid">${H.design.themes.map(d=>`<button class="hp-theme-choice ${H.state.design?.theme===d.id?'chosen':''}" ${data('designTheme',d.id)}><span class="hp-preset-thumb" style="--hp-bg:${d.sample?.[0]||'#f0f3f7'};--hp-surface:${d.sample?.[1]||'#fff'};--hp-accent:${d.sample?.[2]||'#2347f4'}"><i></i><i></i><i></i><i></i></span><b>${esc(t(...d.name))}</b></button>`).join('')}</div><div class="section-label">${esc(A('accent'))}</div><div class="hp-design-accents">${H.design.accents.map(d=>`<button class="${H.state.design?.accent===d.id?'chosen':''}" ${data('designAccent',d.id)} style="--hp-accent:${d.color||'var(--blue)'}"><i></i><span>${esc(t(...d.name))}</span></button>`).join('')}</div><div class="section-label">${esc(A('density'))}</div><div class="hp-vault-actions">${['comfortable','compact'].map(k=>act('designDensity',k,H.state.design?.density===k?'primary-btn':'secondary-btn',k)).join('')}</div><div class="hp-section-card">${row('motion','designMotion','','sparkles','',`<span class="hp-switch ${H.state.design?.motion!==false?'is-on':''}"></span>`)}</div>`:'')+`<div class="section-label">${esc(A('theme'))}</div>`+`<div class="hp-theme-grid">${['light','dark','auto'].map(k=>`<button type="button" class="hp-theme-choice ${H.state.theme===k?'chosen':''}" ${data('theme',k)}><span class="hp-theme-thumb ${k}"><i></i><i></i><i></i><i></i></span><b>${esc(A(k))}</b></button>`).join('')}</div>`;break;
       case 'notifications':
         body=section('notifications',['notify','previews','sounds','mentions','updates'].map(k=>toggle(k==='notify'?'notify':k)).join(''))+section('storage',toggle('lowData'));break;
       case 'privacy':
@@ -190,35 +233,50 @@
       case 'vault':
         body=note('vaultNote')+`<div class="hp-vault-actions">${act('newNote','newNote','primary-btn')}<label class="secondary-btn hp-file-label">${esc(A('addFile'))}<input type="file" id="hp-vault-file" hidden></label></div>`+
         (S().vault.length?S().vault.map(v=>`<div class="card hp-vault-card"><button class="hp-vault-title" ${data(v.type==='file'?'vaultDownload':'vaultView',v.id)}><span class="hp-row-icon">${icon(v.type==='file'?'file':'edit')}</span><span><b>${esc(v.title)}</b><small>${esc(v.type==='file'?Math.round(v.size/1024)+' KB':v.content.slice(0,60))}</small></span></button><button class="icon-btn" ${data('vaultRemove',v.id)} aria-label="${esc(A('delete'))}">${icon('trash')}</button></div>`).join(''):`<div class="empty hp-empty">${icon('lock')}<p>${esc(A('emptyVault'))}</p></div>`);break;
+      case 'media':
+        body=renderLocalMedia();break;
+      case 'intel':
+        body=`<div class="hp-feature-hero hp-plus">${icon('sparkles')}<h2>Homin Intelligence</h2><p>${esc(A('intelDesc'))}</p></div>${act('intelOpen','intel','primary-btn')}`;break;
       case 'storage':
         body=`<div class="hp-feature-hero"><div class="hp-storage-meter">${(new Blob([JSON.stringify(H.state)]).size/1024).toFixed(1)} <small>KB</small></div><p>${esc(A('localStorage'))}</p></div>`+section('storage',toggle('lowData')+row('export','export','','download')+row('reset','resetAsk','','trash'))+note('localNote');break;
       case 'plus':
         body=`<div class="hp-feature-hero hp-plus">${icon('star')}<h2>Homin Plus</h2><p>${esc(A('plusDesc'))}</p></div>${note('plusNote')}`+section('plus',[['🌈',t('Більше тем','More themes','Więcej motywów','Mehr Designs','Plus de thèmes','Más temas')],['⚡',t('Розширений асистент','Extended assistant','Rozszerzony asystent','Erweiterter Assistent','Assistant étendu','Asistente ampliado')],['📁',t('Великі файли','Large files','Duże pliki','Große Dateien','Fichiers volumineux','Archivos grandes')]].map(([em,txt])=>`<div class="list-row hp-row"><span>${em}</span><span class="row-title">${esc(txt)}</span></div>`).join(''));break;
       case 'help':
-        body=`<div class="hp-feature-hero"><h2>Homin 1.0</h2><p>${esc(t('Говори по-людськи.','Stay close. Stay clear.','Bądź blisko. Mów jasno.','Bleib nah. Bleib klar.','Reste proche. Reste clair.','Mantente cerca. Habla claro.'))}</p></div>`+note('localNote');break;
+        body=`<div class="hp-feature-hero"><h2>Homin 2.0</h2><p>${esc(t('Говори по-людськи.','Stay close. Stay clear.','Bądź blisko. Mów jasno.','Bleib nah. Bleib klar.','Reste proche. Reste clair.','Mantente cerca. Habla claro.'))}</p></div>`+note('localNote');break;
       default: return renderPage('editProfile');
     }
     return page(id,body);
   }
+  function renderLocalMedia(){
+    const chats=Array.isArray(H.state.chats)?H.state.chats:[];
+    const media=chats.flatMap(c=>(c.messages||[]).filter(m=>['photo','image','file','voice','video'].includes(m.kind)).map(m=>({m,c}))).slice(-30).reverse();
+    return note('localNote')+`<div class="hp-media-grid">${media.map(({m,c})=>{
+      const src=safePhoto(m.data||m.url||m.src);
+      return `<button class="hp-media-card" ${data('mediaChat',c.id)}>${src?`<img src="${esc(src)}" alt="">`:`<span>${icon(m.kind==='voice'?'mic':m.kind==='photo'?'image':'file')}</span>`}<b>${esc(m.filename||(Array.isArray(m.text)?t(...m.text):m.text)||m.kind)}</b><small>${esc(callName(c))}</small></button>`
+    }).join('')}</div>`+(media.length?'':`<div class="empty">${icon('image')}<p>${esc(A('noMedia'))}</p></div>`);
+  }
   T.notify=['Дозволити сповіщення','Allow notifications','Zezwól na powiadomienia','Benachrichtigungen erlauben','Autoriser les notifications','Permitir notificaciones'];
+  const callContacts=()=> {
+    const existing=Array.isArray(H.state.chats)?H.state.chats.filter(c=>c.kind==='person'||!c.kind):[];
+    return existing.length?existing.slice(0,8):contacts;
+  };
   function renderCalls(){
     let s=S(), log=s.calls.filter(x=>s.callFilter==='all'||x.type==='missed');
     const add=`<button class="icon-btn hp-add" type="button" aria-label="${esc(A('callNew'))}" ${data('newCall')}>${icon('plus')}</button>`;
-    H.setList(heading('calls','callSub',add)+`<div class="chip-row hp-call-filter">${['all','missed'].map(k=>`<button type="button" class="chip ${s.callFilter===k?'active selected':''}" ${data('callFilter',k)}>${esc(A(k))}</button>`).join('')}</div><div class="hp-scroll"><div class="hp-section-card">${log.length?log.map(x=>`<div class="list-row hp-call-row"><button type="button" class="hp-call-row-main" ${data('callDetail',x.id)}>${callAvatar(x)}<span class="row-main"><span class="row-title ${x.type==='missed'?'hp-missed':''}">${esc(callName(x))}</span><span class="row-subtitle"><span class="${x.type==='missed'?'hp-missed':'hp-call-arrow'}">${x.type==='outgoing'?'↗':x.type==='missed'?'↙':'↙'}</span> ${esc(A(x.type==='missed'?'missedCall':x.type))} · ${esc(dateFmt(x.date))}</span></span></button><button class="icon-btn" aria-label="${esc(A('callBack'))}" ${data('callBack',x.id)}>${icon(x.mode==='video'?'video':'phone')}</button></div>`).join(''):`<div class="empty hp-empty"><p>${esc(A('noCalls'))}</p></div>`}</div>${s.calls.length?act('clearAsk','clearLog','secondary-btn hp-clear-log'):''}</div>`);
+    H.setList(heading('calls','callSub',add)+`<div class="hp-call-quick"><button class="hp-call-quick-btn" ${data('newGroup')}>${icon('users')}<span>${esc(A('groupCall'))}</span></button><button class="hp-call-quick-btn" ${data('incomingDemo')}>${icon('phone-incoming')}<span>${esc(A('incomingDemo'))}</span></button></div><div class="chip-row hp-call-filter">${['all','missed'].map(k=>`<button type="button" class="chip ${s.callFilter===k?'active selected':''}" ${data('callFilter',k)}>${esc(A(k))}</button>`).join('')}</div><div class="hp-scroll"><div class="hp-section-card">${log.length?log.map(x=>`<div class="list-row hp-call-row"><button type="button" class="hp-call-row-main" ${data('callDetail',x.id)}>${callAvatar(x)}<span class="row-main"><span class="row-title ${x.type==='missed'?'hp-missed':''}">${esc(callName(x))}</span><span class="row-subtitle"><span class="${x.type==='missed'?'hp-missed':'hp-call-arrow'}">${x.type==='outgoing'?'↗':x.type==='missed'?'↙':'↙'}</span> ${esc(A(x.type==='missed'?'missedCall':x.type))} · ${esc(dateFmt(x.date))}</span></span></button><button class="icon-btn" aria-label="${esc(A('callBack'))}" ${data('callBack',x.id)}>${icon(x.mode==='video'?'video':'phone')}</button></div>`).join(''):`<div class="empty hp-empty"><p>${esc(A('noCalls'))}</p></div>`}</div>${s.calls.length?act('clearAsk','clearLog','secondary-btn hp-clear-log'):''}</div>`);
     const x=s.calls.find(c=>c.id===H.detail);
-    H.setDetail(x?page('calls',`<div class="hp-feature-hero hp-call-detail">${callAvatar(x)}<h2>${esc(callName(x))}</h2><p>${esc(A(x.mode))} · ${esc(A(x.type==='missed'?'missedCall':x.type))}<br>${esc(dateFmt(x.date))}</p><strong>${esc(A('duration'))}: ${formatTime(x.duration)}</strong></div><div class="hp-vault-actions">${act('callBack','callBack','primary-btn',x.id)}${act('callRemove','delete','secondary-btn',x.id)}</div>`):`<div class="empty hp-call-placeholder">${icon('phone')}<h2>${esc(A('calls'))}</h2><p>${esc(A('callSub'))}</p>${act('newCall','callNew','primary-btn')}</div>`);
+    H.setDetail(x?page('calls',`<div class="hp-feature-hero hp-call-detail">${callAvatar(x)}<h2>${esc(callName(x))}</h2><p>${esc(A(x.mode))} · ${esc(A(x.type==='missed'?'missedCall':x.type))}<br>${esc(dateFmt(x.date))}</p><strong>${esc(A('duration'))}: ${formatTime(x.duration)}</strong></div>${x.participants?.length?section('participants',x.participants.map(m=>`<div class="list-row hp-row">${callAvatar(m)}<span class="row-title">${esc(callName(m))}</span></div>`).join('')):''}${x.reactions?.length?section('reactions',`<div class="hp-log-reactions">${x.reactions.map(esc).join(' ')}</div>`):''}<div class="hp-vault-actions">${act('callBack','callBack','primary-btn',x.id)}${act('callRemove','delete','secondary-btn',x.id)}</div>`):`<div class="empty hp-call-placeholder">${icon('phone')}<h2>${esc(A('calls'))}</h2><p>${esc(A('callSub'))}</p>${act('newCall','callNew','primary-btn')}</div>`);
   }
-  let call=null, ringTimer, callTimer, ringAudio;
+  let call=null, ringTimer, callTimer, ringAudio, reactionTimer;
   function tone(){
-    if(!S().sounds||!call||call.phase==='active')return;
+    if(!S().sounds||!call||call.phase==='active'||call.phase==='connecting')return;
     try{
       const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
-      ringAudio ||= new C(); ringAudio.resume();
-      const o=ringAudio.createOscillator(),g=ringAudio.createGain();o.type='sine';o.frequency.value=440;g.gain.setValueAtTime(0,ringAudio.currentTime);g.gain.linearRampToValueAtTime(.045,ringAudio.currentTime+.03);g.gain.exponentialRampToValueAtTime(.001,ringAudio.currentTime+.45);o.connect(g);g.connect(ringAudio.destination);o.start();o.stop(ringAudio.currentTime+.5);
+      ringAudio ||= new C();ringAudio.resume();
+      const o=ringAudio.createOscillator(),g=ringAudio.createGain();o.type='sine';o.frequency.value=call.direction==='incoming'?520:440;g.gain.setValueAtTime(0,ringAudio.currentTime);g.gain.linearRampToValueAtTime(.045,ringAudio.currentTime+.03);g.gain.exponentialRampToValueAtTime(.001,ringAudio.currentTime+.45);o.connect(g);g.connect(ringAudio.destination);o.start();o.stop(ringAudio.currentTime+.5);
     }catch{}
   }
-  function startCall(name,mode='audio',color='#5674a5'){
-    if(call)return;
+  function normalizeName(name,color='#5674a5'){
     let identity={};
     if(name&&typeof name==='object'){
       color=/^#[0-9a-f]{3,8}$/i.test(name.color||'')?name.color:color;
@@ -231,25 +289,71 @@
         name=H.state.lang==='uk'?identity.nameUk:identity.nameInt;
       }
     }
-    name=String(name||'Homin').slice(0,80);mode=mode==='video'?'video':'audio';
-    call={...identity,name,color,mode,phase:'ringing',mic:true,speaker:false,camera:mode==='video',keypad:false,digits:'',started:Date.now(),activeAt:0};
+    return {...identity,name:String(name||'Homin').slice(0,80),color};
+  }
+  function beginCall(){
+    if(!call)return;
+    clearInterval(ringTimer);clearTimeout(callTimer);
+    call.phase='active';call.activeAt=Date.now();renderCallOverlay();
+    callTimer=setInterval(()=>{let el=document.getElementById('hp-call-time');if(el&&call)el.textContent=formatTime(Math.floor((Date.now()-call.activeAt)/1000));},500);
+  }
+  function startCall(name,mode='audio',color='#5674a5',direction='outgoing',participants=[]){
+    if(call)return;
+    mode=mode==='video'?'video':'audio';
+    if(name?.participants?.length && !participants.length)participants=name.participants;
+    const identity=normalizeName(name,color), members=participants.slice(0,8).map(x=>normalizeName(x));
+    call={...identity,mode,direction,participants:members,phase:direction==='incoming'?'incoming':'ringing',mic:true,speaker:false,camera:mode==='video',keypad:false,digits:'',started:Date.now(),activeAt:0,reaction:'',reactions:[]};
     renderCallOverlay();tone();ringTimer=setInterval(tone,1400);
-    callTimer=setTimeout(()=>{if(!call)return;call.phase='active';call.activeAt=Date.now();clearInterval(ringTimer);renderCallOverlay();callTimer=setInterval(()=>{let el=document.getElementById('hp-call-time');if(el&&call)el.textContent=formatTime(Math.floor((Date.now()-call.activeAt)/1000));},500);},2600);
+    if(direction!=='incoming')callTimer=setTimeout(beginCall,2600);
+    else callTimer=setTimeout(()=>{if(call?.phase==='incoming')endCall('missed');},25000);
+  }
+  function groupCall(participants,mode='video'){
+    if(!Array.isArray(participants)||participants.length<2)return H.toast(A('twoPeople'));
+    startCall({name:T.groupCall,group:true,color:'#627bc8'},mode,'#627bc8','outgoing',participants);
+  }
+  function incomingCall(contact,mode='audio'){
+    startCall(contact||callContacts()[0],mode,'#5674a5','incoming');
+  }
+  function conference(c){
+    const members=c.participants.length?c.participants:[c];
+    const isVideo=c.mode==='video';
+    const people=members.map((m,i)=>`<div class="hp-video-tile hp-video-tile-${i%4}"><div class="hp-video-avatar">${callAvatar(m)}</div><div class="hp-video-badge"><i></i>${esc(callName(m))}</div><div class="hp-tile-wave" style="--wave-delay:${i*.23}s"><i></i><i></i><i></i></div></div>`);
+    if(isVideo||members.length>1)people.push(`<div class="hp-video-tile hp-video-self ${c.camera?'':'cam-off'}"><div class="hp-video-avatar">${profileAvatar(S().profile)}</div><div class="hp-video-badge">${esc(A('self'))} · ${esc(A(c.camera?'cameraView':'cameraOff'))}</div></div>`);
+    return `<div class="hp-conference ${members.length===1?'single':''}">${people.join('')}</div>`;
   }
   function renderCallOverlay(){
     if(!call)return;
-    let el=document.querySelector('.h-call-overlay');if(!el){el=document.createElement('div');el.className='h-call-overlay';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label',A('callDemo'));document.body.appendChild(el);}
-    const c=call, control=(key,symbol,isOn)=>`<button class="hp-call-control" ${data('callToggle',key)} aria-pressed="${isOn}"><span class="${isOn?'lit':''}">${icon(symbol)}</span><small>${esc(A(key))}</small></button>`;
-    el.innerHTML=`<div class="hp-call-card ${c.phase==='ringing'?'hp-ringing':''} ${c.mode==='video'&&c.camera?'hp-video':''}"><div class="hp-call-top"><span class="hp-call-demo-label"><i></i>${esc(A('callDemo'))}</span><span>HOMIN</span></div><div class="hp-call-person"><div class="hp-call-avatar">${callAvatar(c)}</div><h2>${esc(callName(c))}</h2><p id="hp-call-time">${c.phase==='active'?formatTime(Math.floor((Date.now()-c.activeAt)/1000)):esc(A('ringing'))}</p>${c.phase==='active'?'<div class="hp-speech"><i></i><i></i><i></i><i></i><i></i></div>':''}</div>
-    ${c.keypad?`<div class="hp-keypad"><div class="hp-key-digits">${esc(c.digits||'—')}</div><div class="hp-key-grid">${'123456789*0#'.split('').map(k=>`<button type="button" ${data('callDigit',k)}>${k}</button>`).join('')}</div></div>`:''}
-    <div class="hp-call-controls">${control('mic',c.mic?'mic':'mic-off',!c.mic)}${control('speaker','volume',c.speaker)}${control('camera',c.camera?'video':'video-off',c.camera)}${control('keypad','grid',c.keypad)}</div><button class="hp-call-end" ${data('endCall')}>${icon('phone-off')}<span>${esc(A('end'))}</span></button></div>`;
+    let el=document.querySelector('.h-call-overlay');
+    if(!el){el=document.createElement('div');el.className='h-call-overlay';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label',A('callDemo'));document.body.appendChild(el);}
+    const c=call, isIncoming=c.phase==='incoming', isActive=c.phase==='active';
+    const control=(key,symbol,isOn)=>`<button class="hp-call-control" ${data('callToggle',key)} aria-pressed="${isOn}"><span class="${isOn?'lit':''}">${icon(symbol)}</span><small>${esc(A(key))}</small></button>`;
+    const reactions=isActive?`<div class="hp-call-reactions" role="group" aria-label="${esc(A('reactions'))}">${['👍','❤️','👏','😂','🎉'].map(k=>`<button type="button" ${data('callReact',k)} aria-label="${esc(k)}">${k}</button>`).join('')}</div>`:'';
+    const groupOrVideo=isActive&&(c.mode==='video'||c.participants.length>0);
+    const incomingActions=`<div class="hp-incoming-actions"><button class="hp-call-end" ${data('rejectCall')}>${icon('phone-off')}<span>${esc(A('decline'))}</span></button><button class="hp-call-accept" ${data('acceptCall')}>${icon('phone')}<span>${esc(A('accept'))}</span></button></div>`;
+    const activeActions=`<div class="hp-call-controls">${control('mic',c.mic?'mic':'mic-off',!c.mic)}${control('speaker','volume',c.speaker)}${control('camera',c.camera?'video':'video-off',c.camera)}${control('keypad','grid',c.keypad)}</div><button class="hp-call-end" ${data('endCall')}>${icon('phone-off')}<span>${esc(A('end'))}</span></button>`;
+    el.innerHTML=`<div class="hp-call-card ${c.phase!=='active'?'hp-ringing':''} ${c.mode==='video'?'hp-video':''} ${groupOrVideo?'hp-conference-call':''}">
+      <div class="hp-call-top"><span class="hp-call-demo-label"><i></i>${esc(A('callDemo'))}</span><span>HOMIN</span></div>
+      <div class="hp-call-person">
+        ${groupOrVideo?conference(c):`<div class="hp-call-avatar">${callAvatar(c)}</div>`}
+        <h2>${esc(callName(c))}</h2>${c.participants.length?`<small class="hp-call-count">${esc(A('participants'))}: ${c.participants.length+1}</small>`:''}
+        <p id="hp-call-time">${isActive?formatTime(Math.floor((Date.now()-c.activeAt)/1000)):esc(A(isIncoming?'incomingCall':'ringing'))}</p>
+        ${isActive&&!groupOrVideo?'<div class="hp-speech"><i></i><i></i><i></i><i></i><i></i></div>':''}
+      </div>
+      ${c.reaction?`<div class="hp-floating-reaction" aria-live="polite">${esc(c.reaction)}</div>`:''}
+      ${c.keypad?`<div class="hp-keypad"><div class="hp-key-digits">${esc(c.digits||'—')}</div><div class="hp-key-grid">${'123456789*0#'.split('').map(k=>`<button type="button" ${data('callDigit',k)}>${k}</button>`).join('')}</div></div>`:''}
+      ${reactions}${isIncoming?incomingActions:activeActions}</div>`;
   }
-  function endCall(){
+  function reactCall(emoji){
+    if(!call||call.phase!=='active'||!['👍','❤️','👏','😂','🎉'].includes(emoji))return;
+    call.reaction=emoji;call.reactions.push(emoji);renderCallOverlay();clearTimeout(reactionTimer);
+    reactionTimer=setTimeout(()=>{if(call){call.reaction='';renderCallOverlay();}},1300);
+  }
+  function endCall(type){
     if(!call)return;
-    clearInterval(ringTimer);clearInterval(callTimer);clearTimeout(callTimer);
+    clearInterval(ringTimer);clearInterval(callTimer);clearTimeout(callTimer);clearTimeout(reactionTimer);
     const c=call;call=null;
     document.querySelector('.h-call-overlay')?.remove();
-    S().calls.unshift({id:makeId(),name:c.name,...(c.nameLocale?{nameLocale:c.nameLocale}:{}),...(c.nameUk?{nameUk:c.nameUk,nameInt:c.nameInt}:{}),group:!!c.group,color:c.color,mode:c.mode,type:'outgoing',date:c.started,duration:c.activeAt?Math.max(1,Math.floor((Date.now()-c.activeAt)/1000)):0});refresh();
+    S().calls.unshift({id:makeId(),name:c.name,...(c.nameLocale?{nameLocale:c.nameLocale}:{}),...(c.nameUk?{nameUk:c.nameUk,nameInt:c.nameInt}:{}),group:!!c.group,participants:c.participants,reactions:c.reactions,color:c.color,mode:c.mode,type:type||(c.direction==='incoming'?(c.activeAt?'incoming':'missed'):'outgoing'),date:c.started,duration:c.activeAt?Math.max(1,Math.floor((Date.now()-c.activeAt)/1000)):0});refresh();
   }
   function modalForm(name,title,inner,saveKey='save'){
     H.modal(A(title),`<form id="${name}" class="hp-form">${inner}<button class="primary-btn">${esc(A(saveKey))}</button></form>`);
@@ -268,13 +372,24 @@
     const b=e.target.closest('[data-hp]');if(!b)return;e.preventDefault();const a=b.dataset.hp,v=b.dataset.value;
     const s=S();
     switch(a){
-      case 'page':openPage(v);return;
+      case 'page':
+        if(v==='intel'&&H.openIntel){H.openIntel();return;}
+        if(v==='media'&&H.chats?.showMedia){H.chats.showMedia();return;}
+        openPage(v);return;
+      case 'intelOpen':if(H.openIntel)H.openIntel();else H.intel?.open();return;
+      case 'mediaChat':H.openChat(v);return;
+      case 'cover':if(covers.some(c=>c.id===v))s.profile.cover=v;break;
+      case 'removePhoto':s.profile.photo='';break;
+      case 'designTheme':H.applyDesign?.({theme:v});return;
+      case 'designAccent':H.applyDesign?.({accent:v});return;
+      case 'designDensity':H.applyDesign?.({density:v});return;
+      case 'designMotion':H.applyDesign?.({motion:H.state.design?.motion===false});return;
       case 'back':H.back();return;
       case 'status':s.profile.status=v;break;
       case 'color':s.profile.color=v;H.save();b.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('selected',x===b));return;
       case 'quiet':{let morning=new Date();morning.setDate(morning.getDate()+1);morning.setHours(8,0,0,0);s.quiet={hour:Date.now()+3600000,four:Date.now()+14400000,morning:+morning,forever:-1,off:0}[v];break;}
       case 'lang':H.selectLang(v);return;
-      case 'theme':H.state.theme=v;break;
+      case 'theme':H.theme?.(v);H.state.theme=v;break;
       case 'toggle':s[v]=!s[v];break;
       case 'deviceRemove':s.devices.splice(Number(v),1);break;
       case 'newNote':newNote('');return;
@@ -293,7 +408,14 @@
       case 'callRemove':s.calls=s.calls.filter(x=>x.id!==v);H.detail=null;break;
       case 'clearAsk':ask('clearLog','clearLog','clearLog');return;
       case 'clearLog':s.calls=[];H.detail=null;H.closeModal();break;
-      case 'newCall':modalForm('hp-call-form','callNew',`<label>${esc(A('nameContact'))}<input class="input" name="name" required maxlength="48" placeholder="${esc(A('typing'))}" list="hp-call-contacts"><datalist id="hp-call-contacts">${contacts.map(c=>`<option value="${esc(callName(c))}"></option>`).join('')}</datalist></label><label>${esc(A('calls'))}<select class="input" name="mode"><option value="audio">${esc(A('audio'))}</option><option value="video">${esc(A('video'))}</option></select></label>`,'start');return;
+      case 'incomingDemo':
+        modalForm('hp-incoming-form','simulateIncoming',`<label>${esc(A('nameContact'))}<select class="input" name="contact">${callContacts().map((c,i)=>`<option value="${i}">${esc(callName(c))}</option>`).join('')}</select></label><label>${esc(A('calls'))}<select class="input" name="mode"><option value="audio">${esc(A('audio'))}</option><option value="video">${esc(A('video'))}</option></select></label>`,'start');return;
+      case 'newGroup':
+        modalForm('hp-group-form','groupCall',`<div class="section-label">${esc(A('choosePeople'))}</div><div class="hp-people-select">${callContacts().map((c,i)=>`<label><input name="person" type="checkbox" value="${i}">${callAvatar(c)}<span>${esc(callName(c))}</span></label>`).join('')}</div><label>${esc(A('calls'))}<select class="input" name="mode"><option value="video">${esc(A('video'))}</option><option value="audio">${esc(A('audio'))}</option></select></label>`,'start');return;
+      case 'acceptCall':if(call?.phase==='incoming')beginCall();return;
+      case 'rejectCall':endCall('missed');return;
+      case 'callReact':reactCall(v);return;
+      case 'newCall':modalForm('hp-call-form','callNew',`<label>${esc(A('nameContact'))}<input class="input" name="name" required maxlength="48" placeholder="${esc(A('typing'))}" list="hp-call-contacts"><datalist id="hp-call-contacts">${callContacts().map(c=>`<option value="${esc(callName(c))}"></option>`).join('')}</datalist></label><label>${esc(A('calls'))}<select class="input" name="mode"><option value="audio">${esc(A('audio'))}</option><option value="video">${esc(A('video'))}</option></select></label>`,'start');return;
       case 'callToggle':if(call){call[v]=!call[v];renderCallOverlay()}return;
       case 'callDigit':if(call){call.digits=(call.digits+v).slice(-18);renderCallOverlay()}return;
       case 'endCall':endCall();return;
@@ -305,7 +427,7 @@
   });
   document.addEventListener('submit',e=>{
     const f=e.target;
-    if(!['hp-profile-form','hp-note-form','hp-call-form'].includes(f.id))return;
+    if(!['hp-profile-form','hp-note-form','hp-call-form','hp-incoming-form','hp-group-form'].includes(f.id))return;
     e.preventDefault();
     const data=new FormData(f);
     if(f.id==='hp-profile-form'){
@@ -313,17 +435,26 @@
     }else if(f.id==='hp-note-form'){
       const id=String(data.get('id')||'')||makeId(), item={id,title:String(data.get('title')),type:'note',content:String(data.get('content'))};
       const i=S().vault.findIndex(v=>v.id===id);if(i>=0)S().vault[i]=item;else S().vault.unshift(item);H.closeModal();refresh();H.toast(A('saved'));
+    }else if(f.id==='hp-incoming-form'){
+      const c=callContacts()[Number(data.get('contact'))];if(!c)return;H.closeModal();incomingCall(c,String(data.get('mode')));
+    }else if(f.id==='hp-group-form'){
+      const members=data.getAll('person').map(i=>callContacts()[Number(i)]).filter(Boolean);if(members.length<2){H.toast(A('twoPeople'));return;}H.closeModal();groupCall(members,String(data.get('mode')));
     }else{
-      const name=String(data.get('name')).trim();if(!name)return;H.closeModal();startCall(contacts.find(c=>c.name===name||c.nameInt===name)||name,String(data.get('mode')));
+      const name=String(data.get('name')).trim();if(!name)return;H.closeModal();startCall(callContacts().find(c=>callName(c)===name||c.name===name||c.nameInt===name)||name,String(data.get('mode')));
     }
   });
   document.addEventListener('change',e=>{
+    if(e.target.id==='hp-profile-photo'){
+      const f=e.target.files?.[0];if(!f)return;
+      if(!['image/png','image/jpeg','image/webp'].includes(f.type)||f.size>256*1024){H.toast(A('photoLimit'));return;}
+      const r=new FileReader();r.onload=()=>{if(!safePhoto(r.result)){H.toast(A('photoLimit'));return;}S().profile.photo=r.result;refresh();H.toast(A('saved'));};r.readAsDataURL(f);return;
+    }
     if(e.target.id!=='hp-vault-file')return;
     const file=e.target.files?.[0];if(!file)return;
     if(file.size>256*1024||S().vault.filter(v=>v.type==='file').length>=8){H.toast(A('fileLimit'));return;}
     const r=new FileReader();r.onload=()=>{S().vault.unshift({id:makeId(),title:file.name.slice(0,100),type:'file',size:file.size,url:r.result});refresh();H.toast(A('saved'));};r.readAsDataURL(file);
   });
   document.addEventListener('keydown',e=>{if(call&&e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();endCall();}},true);
-  H.calls={render:renderCalls,start:startCall,stop:endCall};
+  H.calls={render:renderCalls,start:startCall,stop:endCall,incoming:incomingCall,group:groupCall};
   H.me={render:renderMe};
 })();
